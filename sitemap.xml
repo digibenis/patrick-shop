@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://patrick-shop.ir/</loc>
+    <loc>https://digibenis.github.io/patrick-shop/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://patrick-shop.ir/assets/img/brand/hero.webp</image:loc>
+      <image:loc>https://digibenis.github.io/patrick-shop/assets/img/brand/hero.webp</image:loc>
       <image:title>کالکشن پاتریک — لباس خواب و پوشاک راحتی بانوان</image:title>
     </image:image>
   </url>
