@@ -1,0 +1,46 @@
+name: Deploy Patrick shop build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-patrick
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download new build
+        run: |
+          curl -sSL -o site.zip https://filebin.net/patrick-shop-20261230-ff6b678b/patrick-shop.zip
+          ls -l site.zip
+          unzip -q site.zip -d _new
+          ls _new | head -20
+      - name: Replace site files
+        run: |
+          shopt -s dotglob
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name '.git' ! -name '.github' ! -name 'README.md' ! -name '_new' ! -name 'site.zip' \
+            -exec rm -rf {} +
+          shopt -u dotglob
+          cp -a _new/. ./
+          ls -1 | head -20
+      - name: Commit and push
+        run: |
+          git config user.name "digibenis"
+          git config user.email "digibenis@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Deploy updated Patrick shop build"
+          git push
