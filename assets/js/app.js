@@ -5,9 +5,11 @@
   var DATA = window.PATRICK;
   if (!DATA) return;
   var BRAND = DATA.brand;
-  var PRODUCTS = DATA.products;
+  var PRODUCTS = DATA.products.filter(function (p) { return !p.hidden; });
   var CATEGORIES = DATA.categories;
   var SIZE_GUIDE = DATA.sizeGuide;
+  var ROOT = document.body.getAttribute('data-root') || '';
+  var PAGE_CAT = document.body.getAttribute('data-category') || 'all';
 
   /* ---------- ابزارها ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -21,6 +23,13 @@
     return String(str).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; });
   }
   function catTitle(id) { for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i].title; return ''; }
+  function getCategory(id) { for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i]; return null; }
+  function guideForCat(id) {
+    var cat = getCategory(id);
+    if (cat && cat.guide) return cat.guide;
+    for (var i = 0; i < SIZE_GUIDE.length; i++) if (SIZE_GUIDE[i].id === id) return id;
+    return SIZE_GUIDE[0].id;
+  }
   function getProduct(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
 
   function normalize(s) {
@@ -103,7 +112,7 @@
     return '' +
       '<article class="product-card reveal" data-id="' + p.id + '" style="--i:' + ((index || 0) % 4) + '">' +
         '<div class="pc-media">' +
-          '<img src="' + p.img + '" width="720" height="960" loading="lazy" alt="' + esc(alt) + '">' +
+          '<img src="' + ROOT + p.img + '" width="720" height="960" loading="lazy" alt="' + esc(alt) + '">' +
           '<div class="pc-badges">' + badges + '</div>' +
           '<button class="pc-wish' + (active ? ' is-active' : '') + '" type="button" data-action="wish" data-id="' + p.id + '" aria-pressed="' + active + '" aria-label="' + (active ? 'حذف از علاقه‌مندی‌ها: ' : 'افزودن به علاقه‌مندی‌ها: ') + esc(p.name) + '" title="علاقه‌مندی">' + icon('heart') + '</button>' +
           '<button class="pc-quick" type="button" data-action="quick" data-id="' + p.id + '">' + icon('bag', 'icon-sm') + ' افزودن سریع به سبد</button>' +
@@ -123,7 +132,8 @@
   /* ============================================================
      فیلتر، جست‌وجو و مرتب‌سازی فروشگاه
      ============================================================ */
-  var state = { cat: 'all', q: '', sort: 'default', onlySale: false };
+  var DEFAULT_CAT = getCategory(PAGE_CAT) ? PAGE_CAT : 'all';
+  var state = { cat: DEFAULT_CAT, q: '', sort: 'default', onlySale: false };
   var grid = $('#productGrid');
   var emptyBox = $('#shopEmpty');
   var resultCount = $('#resultCount');
@@ -226,9 +236,9 @@
   var resetBtn = $('#resetFilters');
   if (resetBtn) {
     resetBtn.addEventListener('click', function () {
-      state = { cat: 'all', q: '', sort: 'default', onlySale: false };
+      state = { cat: DEFAULT_CAT, q: '', sort: 'default', onlySale: false };
       syncFilterUI();
-      toast('فیلترها پاک شد؛ همه محصولات نمایش داده می‌شوند.', 'info');
+      toast(DEFAULT_CAT === 'all' ? 'فیلترها پاک شد؛ همه محصولات نمایش داده می‌شوند.' : 'فیلترها پاک شد؛ همه محصولات این دسته نمایش داده می‌شوند.', 'info');
     });
   }
 
@@ -351,12 +361,20 @@
       var open = parent.classList.toggle('is-open');
       dropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    var closeDrop = function () {
+      var parent = dropBtn.closest('.has-drop');
+      if (!parent) return;
+      parent.classList.remove('is-open');
+      dropBtn.setAttribute('aria-expanded', 'false');
+    };
     document.addEventListener('click', function (e) {
       if (!e.target.closest('.has-drop')) {
-        var parent = dropBtn.closest('.has-drop');
-        parent.classList.remove('is-open');
-        dropBtn.setAttribute('aria-expanded', 'false');
+        closeDrop();
+        dropBtn.blur();
       }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeDrop(); dropBtn.blur(); }
     });
   }
 
@@ -413,7 +431,7 @@
       var p = getProduct(id);
       return '' +
         '<div class="line-item">' +
-          '<div class="li-img"><img src="' + p.img + '" width="78" height="96" loading="lazy" alt="' + esc(p.name) + '"></div>' +
+          '<div class="li-img"><img src="' + ROOT + p.img + '" width="78" height="96" loading="lazy" alt="' + esc(p.name) + '"></div>' +
           '<div class="li-info">' +
             '<div class="li-name"><button type="button" data-action="open" data-id="' + p.id + '">' + esc(p.name) + '</button></div>' +
             '<div class="li-meta">' + esc(catTitle(p.cat)) + ' • ' + faNum(p.price) + ' تومان</div>' +
@@ -495,7 +513,7 @@
       for (var i = 0; i < p.colors.length; i++) if (p.colors[i].name === it.color) swatch = p.colors[i].hex;
       return '' +
         '<div class="line-item">' +
-          '<div class="li-img"><img src="' + p.img + '" width="78" height="96" loading="lazy" alt="' + esc(p.name) + '"></div>' +
+          '<div class="li-img"><img src="' + ROOT + p.img + '" width="78" height="96" loading="lazy" alt="' + esc(p.name) + '"></div>' +
           '<div class="li-info">' +
             '<div class="li-name"><button type="button" data-action="open" data-id="' + p.id + '">' + esc(p.name) + '</button></div>' +
             '<div class="li-meta"><span>سایز: ' + esc(it.size) + '</span><span><i style="background:' + swatch + '"></i>' + esc(it.color) + '</span></div>' +
@@ -523,7 +541,7 @@
       '<div class="sum-row"><span>جمع کالاها (' + faNum(t.count) + ' عدد)</span><b>' + toman(t.subtotal) + '</b></div>' +
       '<div class="sum-row"><span>هزینه ارسال</span><b>' + (t.shipping === 0 ? 'رایگان' : toman(t.shipping)) + '</b></div>' +
       '<div class="sum-row total"><span>مبلغ قابل پرداخت</span><b>' + toman(t.total) + '</b></div>' +
-      '<a class="btn btn-primary btn-block" href="checkout.html">ادامه و ثبت سفارش ' + icon('arrow-left', 'icon-sm') + '</a>' +
+      '<a class="btn btn-primary btn-block" href="' + ROOT + 'checkout.html">ادامه و ثبت سفارش ' + icon('arrow-left', 'icon-sm') + '</a>' +
       '<button class="btn btn-ghost btn-block" type="button" data-close>ادامه خرید</button>';
   }
 
@@ -575,7 +593,7 @@
       '<div class="pm-grid">' +
         '<div class="pm-media">' +
           '<div class="pm-badges">' + badges + '</div>' +
-          '<img src="' + p.img + '" width="720" height="960" alt="' + esc(p.name + ' — تصویر محصول پاتریک') + '">' +
+          '<img src="' + ROOT + p.img + '" width="720" height="960" alt="' + esc(p.name + ' — تصویر محصول پاتریک') + '">' +
         '</div>' +
         '<div class="pm-info">' +
           '<span class="pm-cat">' + esc(catTitle(p.cat)) + '</span>' +
@@ -649,10 +667,7 @@
       '<table class="size-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
   }
   function openSizeGuide(catId) {
-    if (catId) {
-      var found = SIZE_GUIDE.some(function (g) { return g.id === catId; });
-      if (found) sizeActive = catId;
-    }
+    if (catId) sizeActive = guideForCat(catId);
     renderSizeGuide();
     openModal(sizeModal);
   }
@@ -713,7 +728,7 @@
         closeModal();
         return;
       }
-      if (action === 'size-guide') { openSizeGuide(t.getAttribute('data-cat')); return; }
+      if (action === 'size-guide') { openSizeGuide(t.getAttribute('data-guide') || t.getAttribute('data-cat')); return; }
       if (action === 'size-tab') { sizeActive = t.getAttribute('data-value'); renderSizeGuide(); return; }
     }
 
@@ -743,7 +758,8 @@
   if (headerSearchBtn) {
     headerSearchBtn.addEventListener('click', function () {
       var shop = $('#shop');
-      if (shop) shop.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!shop) { window.location.href = ROOT + 'index.html#shop'; return; }
+      shop.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () {
         if (searchInput) { searchInput.focus({ preventScroll: true }); searchInput.select(); }
       }, 520);

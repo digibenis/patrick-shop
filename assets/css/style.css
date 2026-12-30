@@ -987,3 +987,58 @@ html[dir="rtl"] .drawer { inset-inline-start: 0; inset-inline-end: auto; }
   .cd-box b { font-size: 18px; }
   .benefit p { font-size: 11.5px; }
 }
+
+/* ==========================================================================
+   دسته‌بندی‌های جدید: مگامنو، صفحه دسته‌بندی، لینک‌های مرتبط
+   ========================================================================== */
+.drop-mega {
+  inset-inline-start: auto; inset-inline-end: -70px; transform: translateY(8px);
+  width: min(720px, calc(100vw - 32px)); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 14px; padding: 16px;
+}
+.has-drop:hover .drop-mega, .has-drop:focus-within .drop-mega, .has-drop.is-open .drop-mega { transform: translateY(0); }
+.drop-col { display: flex; flex-direction: column; gap: 2px; }
+.drop-col h4 { padding: 4px 12px 6px; font-size: 12px; font-weight: 700; color: var(--gold-d); letter-spacing: .01em; }
+
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+.breadcrumb a { color: var(--ink-2); font-weight: 600; transition: color .2s; }
+.breadcrumb a:hover { color: var(--rose-d); }
+.breadcrumb [aria-current] { color: var(--rose-d); font-weight: 700; }
+
+.cat-banner { padding: 34px 0 40px; position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(251, 238, 241, .85) 0%, rgba(253, 248, 242, 0) 55%); }
+.cat-banner h1 { margin-top: 12px; font-size: clamp(1.8rem, 4vw, 2.9rem); }
+.cat-lead { margin-top: 12px; max-width: 720px; font-size: 16px; color: var(--ink-2); }
+.cat-facts { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.cat-facts li { display: inline-flex; align-items: center; gap: 6px; }
+.cat-facts .icon { color: var(--rose); stroke-width: 2.4; }
+.cat-shop { padding-top: 34px; }
+.cat-related { padding-top: 20px; }
+.related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.related-card { display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-sm); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .25s; }
+.related-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--blush); }
+.related-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(135deg, var(--blush-2), #fbf1df); color: var(--rose-d); flex: none; }
+.related-card strong { display: block; font-size: 14.5px; line-height: 1.7; }
+.related-card small { display: block; font-size: 12px; color: var(--muted); line-height: 1.7; }
+.related-card:hover strong { color: var(--rose-d); }
+.cat-seo-inner { max-width: 840px; margin-inline: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 34px 30px; background: rgba(255, 255, 255, .8); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow-sm); }
+.cat-seo-inner h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+.cat-seo-inner p { font-size: 15px; color: var(--ink-2); }
+.cat-seo-inner a { color: var(--rose-d); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-style: dotted; }
+.cat-seo-inner a:hover { color: var(--gold-d); }
+
+@media (max-width: 1120px) and (min-width: 761px) {
+  .cat-promo { grid-column: span 3; }
+}
+@media (max-width: 1120px) {
+  .related-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .drop-mega { display: none; }
+}
+@media (max-width: 760px) {
+  .cat-banner { padding: 22px 0 26px; }
+  .cat-lead { font-size: 14.5px; }
+  .cat-facts { font-size: 12.5px; gap: 6px 14px; }
+  .related-grid { grid-template-columns: 1fr; gap: 10px; }
+  .cat-seo-inner { padding: 22px 18px; border-radius: 22px; }
+  .cat-seo-inner p { font-size: 14px; }
+}

@@ -2,12 +2,111 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://digibenis.github.io/patrick-shop/</loc>
+    <loc>https://patrick-shop.ir/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://digibenis.github.io/patrick-shop/assets/img/brand/hero.webp</image:loc>
-      <image:title>کالکشن پاتریک — لباس خواب و پوشاک راحتی بانوان</image:title>
+      <image:loc>https://patrick-shop.ir/assets/img/brand/hero.webp</image:loc>
+      <image:title>کالکشن پاتریک — لباس زیر و پوشاک فصلی خانواده</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://patrick-shop.ir/categories/lebas-zir-zananeh/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://patrick-shop.ir/assets/img/categories/daste-lebas-zir.webp</image:loc>
+      <image:title>لباس زیر زنانه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://patrick-shop.ir/categories/lebas-zir-mardaneh/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://patrick-shop.ir/assets/img/categories/daste-lebas-zir-mardaneh.webp</image:loc>
+      <image:title>لباس زیر مردانه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://patrick-shop.ir/categories/lebas-zir-bachegane/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://patrick-shop.ir/assets/img/categories/daste-bachegooloo.webp</image:loc>
+      <image:title>لباس زیر بچه‌گانه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://patrick-shop.ir/categories/lebas-behare-zananeh/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://patrick-shop.ir/assets/img/categories/daste-lebas-behare-zananeh.webp</image:loc>
+      <image:title>لباس بهاره زنانه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://patrick-shop.ir/categories/lebas-behare-mardaneh/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://patrick-shop.ir/assets/img/categories/daste-lebas-behare-mardaneh.webp</image:loc>
+      <image:title>لباس بهاره مردانه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://patrick-shop.ir/categories/lebas-tabestane-zananeh/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://patrick-shop.ir/assets/img/categories/daste-lebas-tabestane-zananeh.webp</image:loc>
+      <image:title>لباس تابستانه زنانه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://patrick-shop.ir/categories/lebas-tabestane-mardaneh/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://patrick-shop.ir/assets/img/categories/daste-lebas-tabestane-mardaneh.webp</image:loc>
+      <image:title>لباس تابستانه مردانه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://patrick-shop.ir/categories/lebas-payize-zananeh/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://patrick-shop.ir/assets/img/categories/daste-lebas-payize-zananeh.webp</image:loc>
+      <image:title>لباس پاییزه زنانه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://patrick-shop.ir/categories/lebas-payize-mardaneh/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://patrick-shop.ir/assets/img/categories/daste-lebas-payize-mardaneh.webp</image:loc>
+      <image:title>لباس پاییزه مردانه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://patrick-shop.ir/categories/lebas-zemestane-zananeh/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://patrick-shop.ir/assets/img/categories/daste-lebas-zemestane-zananeh.webp</image:loc>
+      <image:title>لباس زمستانه زنانه</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://patrick-shop.ir/categories/lebas-zemestane-mardaneh/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://patrick-shop.ir/assets/img/categories/daste-lebas-zemestane-mardaneh.webp</image:loc>
+      <image:title>لباس زمستانه مردانه</image:title>
     </image:image>
   </url>
 </urlset>

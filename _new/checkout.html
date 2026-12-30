@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسویه حساب | پاتریک</title>
+  <meta name="description" content="ثبت سفارش و تسویه حساب در فروشگاه اینترنتی پاتریک؛ وارد کردن اطلاعات ارسال، انتخاب روش پرداخت و بررسی فاکتور خرید.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#c25e7a">
+  <link rel="canonical" href="https://patrick-shop.ir/checkout.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="checkout-page">
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.42.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l1.9 5.8 5.8 1.9-5.8 1.9L12 17.4l-1.9-5.8-5.8-1.9 5.8-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <p class="topbar-promo">
+      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-truck"/></svg>
+      <span>ارسال رایگان برای خرید بالای ۲٬۵۰۰٬۰۰۰ تومان</span>
+      <span class="topbar-sep" aria-hidden="true">•</span>
+      <span class="topbar-off">کد تخفیف ۱۰٪ اولین خرید: <bdi>PATRICK10</bdi></span>
+    </p>
+    <div class="topbar-contact">
+      <a href="tel:+989105929795" dir="ltr">۰۹۱۰۵۹۲۹۷۹۵</a>
+      <span class="topbar-sep" aria-hidden="true">|</span>
+      <span class="topbar-hours">پشتیبانی شنبه تا پنجشنبه، ۹ تا ۲۱</span>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="پاتریک — صفحه اصلی">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 9c3.6 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.4-6.6 6-11z" fill="currentColor" opacity=".9"/></svg>
+      </span>
+      <span class="logo-text">
+        <span class="logo-name">پاتریک</span>
+        <span class="logo-tag">لباس زیر و پوشاک فصلی خانواده</span>
+      </span>
+    </a>
+    <div class="header-actions" style="margin-inline-start:auto">
+      <a href="index.html#shop" class="btn btn-ghost" style="padding:9px 18px;font-size:13.5px">
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-back"/></svg> بازگشت به فروشگاه
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="checkout-wrap">
+  <div class="container">
+    <div class="checkout-top">
+      <div>
+        <h1>تسویه حساب</h1>
+        <p>فقط یک قدم تا تحویل سفارشت مانده؛ اطلاعات ارسال را کامل کن.</p>
+      </div>
+      <ol class="checkout-steps" aria-label="مراحل خرید" style="display:flex;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted);flex-wrap:wrap">
+        <li style="color:var(--rose-d)">۱. سبد خرید</li>
+        <li aria-hidden="true">←</li>
+        <li style="color:var(--rose-d)">۲. اطلاعات و پرداخت</li>
+        <li aria-hidden="true">←</li>
+        <li>۳. تأیید سفارش</li>
+      </ol>
+    </div>
+
+    <div class="checkout-grid" id="checkoutGrid">
+      <form id="checkoutForm" novalidate>
+        <section class="card">
+          <h2 class="card-title"><span class="step">۱</span> اطلاعات گیرنده</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="firstName">نام <span aria-hidden="true">*</span></label>
+              <input type="text" id="firstName" name="firstName" autocomplete="given-name" placeholder="مثلاً سارا" required>
+              <p class="field-error" id="err-firstName"></p>
+            </div>
+            <div class="field">
+              <label for="lastName">نام خانوادگی <span aria-hidden="true">*</span></label>
+              <input type="text" id="lastName" name="lastName" autocomplete="family-name" placeholder="مثلاً محمدی" required>
+              <p class="field-error" id="err-lastName"></p>
+            </div>
+            <div class="field">
+              <label for="mobile">شماره موبایل <span aria-hidden="true">*</span></label>
+              <input type="tel" id="mobile" name="mobile" inputmode="numeric" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" required>
+              <p class="field-error" id="err-mobile"></p>
+            </div>
+            <div class="field">
+              <label for="phone2">تلفن ثابت <small>(اختیاری)</small></label>
+              <input type="tel" id="phone2" name="phone2" inputmode="numeric" placeholder="۰۲۱۸۸۷۷۶۶۵۵" dir="ltr">
+              <p class="field-error" id="err-phone2"></p>
+            </div>
+            <div class="field">
+              <label for="province">استان <span aria-hidden="true">*</span></label>
+              <select id="province" name="province" required>
+                <option value="">انتخاب کن</option>
+                <option>تهران</option><option>البرز</option><option>اصفهان</option><option>فارس</option><option>خراسان رضوی</option>
+                <option>آذربایجان شرقی</option><option>آذربایجان غربی</option><option>خوزستان</option><option>گیلان</option><option>مازندران</option>
+                <option>کرمان</option><option>قم</option><option>یزد</option><option>کرمانشاه</option><option>هرمزگان</option>
+                <option>سیستان و بلوچستان</option><option>اردبیل</option><option>همدان</option><option>لرستان</option><option>گلستان</option>
+                <option>قزوین</option><option>مرکزی</option><option>بوشهر</option><option>زنجان</option><option>کردستان</option>
+                <option>چهارمحال و بختیاری</option><option>خراسان شمالی</option><option>خراسان جنوبی</option><option>ایلام</option><option>سمنان</option>
+              </select>
+              <p class="field-error" id="err-province"></p>
+            </div>
+            <div class="field">
+              <label for="city">شهر <span aria-hidden="true">*</span></label>
+              <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="مثلاً تهران" required>
+              <p class="field-error" id="err-city"></p>
+            </div>
+            <div class="field field-full">
+              <label for="address">نشانی کامل پستی <span aria-hidden="true">*</span></label>
+              <textarea id="address" name="address" autocomplete="street-address" placeholder="خیابان، کوچه، پلاک، واحد و کد پستی" required></textarea>
+              <p class="field-error" id="err-address"></p>
+            </div>
+            <div class="field">
+              <label for="postalCode">کد پستی <small>(۱۰ رقم، اختیاری)</small></label>
+              <input type="text" id="postalCode" name="postalCode" inputmode="numeric" maxlength="10" placeholder="۱۲۳۴۵۶۷۸۹۰" dir="ltr">
+              <p class="field-error" id="err-postalCode"></p>
+            </div>
+            <div class="field">
+              <label for="note">یادداشت سفارش <small>(اختیاری)</small></label>
+              <input type="text" id="note" name="note" placeholder="مثلاً بسته‌بندی هدیه باشد">
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title"><span class="step">۲</span> روش ارسال</h2>
+          <div class="radio-cards" role="radiogroup" aria-label="روش ارسال">
+            <label class="radio-card">
+              <input type="radio" name="shipping" value="post" checked>
+              <span class="rc-dot" aria-hidden="true"></span>
+              <span><strong>پست پیشتاز</strong><small>۲ تا ۴ روز کاری — <bdi id="postCostLabel"></bdi></small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="shipping" value="courier">
+              <span class="rc-dot" aria-hidden="true"></span>
+              <span><strong>پیک ویژه تهران</strong><small>تحویل همان روز — ۹۵٬۰۰۰ تومان</small></span>
+            </label>
+          </div>
+          <p class="field-error" id="err-shipping"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title"><span class="step">۳</span> کد تخفیف و روش پرداخت</h2>
+          <div class="coupon-row">
+            <label class="sr-only" for="couponCode">کد تخفیف</label>
+            <input type="text" id="couponCode" placeholder="کد تخفیف را وارد کن (مثلاً PATRICK10)" autocomplete="off">
+            <button type="button" class="btn btn-ghost" id="applyCoupon">اعمال کد</button>
+          </div>
+          <p class="coupon-msg" id="couponMsg" role="status"></p>
+          <div class="radio-cards" role="radiogroup" aria-label="روش پرداخت" style="margin-top:16px">
+            <label class="radio-card">
+              <input type="radio" name="payment" value="online" checked>
+              <span class="rc-dot" aria-hidden="true"></span>
+              <span><strong>پرداخت اینترنتی</strong><small>انتقال امن به درگاه بانکی</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="payment" value="card">
+              <span class="rc-dot" aria-hidden="true"></span>
+              <span><strong>کارت به کارت</strong><small>شماره کارت پس از ثبت سفارش پیامک می‌شود</small></span>
+            </label>
+          </div>
+          <p class="field-error" id="err-payment"></p>
+        </section>
+      </form>
+
+      <aside class="card summary" aria-labelledby="summaryTitle">
+        <h2 class="card-title" id="summaryTitle"><span class="step"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-bag"/></svg></span> خلاصه سفارش</h2>
+        <div id="summaryItems" class="summary-items"></div>
+        <div class="summary-totals" id="summaryTotals"></div>
+        <button type="submit" form="checkoutForm" class="btn btn-primary checkout-submit" id="submitOrder">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-lock"/></svg> ثبت سفارش
+        </button>
+        <p class="secure-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> پرداخت امن • ضمانت ۷ روز بازگشت کالا</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;text-align:center">این صفحه یک نمونه نمایشی است و پرداخت واقعی انجام نمی‌شود.</p>
+      </aside>
+    </div>
+
+    <div id="checkoutEmpty" hidden>
+      <div class="card checkout-empty" style="max-width:560px;margin-inline:auto">
+        <span class="empty-icon" style="display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--blush-2);color:var(--rose-d)">
+          <svg class="icon" aria-hidden="true" style="width:34px;height:34px"><use href="#i-bag"/></svg>
+        </span>
+        <h2>سبد خرید شما خالی است</h2>
+        <p>برای ثبت سفارش، اول چند محصول را از فروشگاه پاتریک انتخاب کن.</p>
+        <a class="btn btn-primary" href="index.html#shop">رفتن به فروشگاه <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
+      </div>
+    </div>
+
+    <section id="orderSuccess" hidden>
+      <div class="card" style="max-width:720px;margin-inline:auto">
+        <div class="order-success">
+          <span class="success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h2>سفارش تو با موفقیت ثبت شد!</h2>
+          <p id="successText">ممنون از خریدت. جزئیات سفارش به شماره موبایل تو پیامک می‌شود و همکاران پاتریک برای تأیید نهایی با تو تماس می‌گیرند.</p>
+          <span class="order-code">کد پیگیری سفارش: <bdi id="orderCode">PT-000000</bdi></span>
+          <div class="order-meta" id="orderMeta"></div>
+          <p style="font-size:12.5px;color:var(--muted);max-width:520px">این یک سفارش نمونه (دمو) است و مبلغی از حساب شما کسر نشده است. برای ثبت سفارش واقعی با شماره ۰۹۱۰۵۹۲۹۷۹۵ تماس بگیرید یا در واتساپ پیام دهید.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+            <a class="btn btn-primary" href="index.html">بازگشت به فروشگاه</a>
+            <a class="btn btn-whatsapp" id="successWa" href="https://wa.me/989105929795" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> پیگیری در واتساپ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer" style="margin-top:0">
+  <div class="footer-bottom" style="padding-block:20px">
+    <div class="container footer-bottom-inner">
+      <p>© ۱۴۰۵ پاتریک. تمام حقوق محفوظ است.</p>
+      <p>طراحی و توسعه: احمد صفاربنیس (DigiBenis) • <a href="tel:+989105929795" dir="ltr" style="color:#e3d3d5">۰۹۱۰۵۹۲۹۷۹۵</a> • <a href="mailto:Digibenis@gmail.com" dir="ltr" style="color:#e3d3d5">Digibenis@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/checkout.js" defer></script>
+</body>
+</html>

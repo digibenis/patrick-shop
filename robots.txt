@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /checkout.html
 
-Sitemap: https://digibenis.github.io/patrick-shop/sitemap.xml
+Sitemap: https://patrick-shop.ir/sitemap.xml

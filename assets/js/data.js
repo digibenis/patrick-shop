@@ -18,12 +18,17 @@
   };
 
   var CATEGORIES = [
-    { id: 'lingerie', title: 'لباس زیر زنانه', short: 'لباس زیر', img: 'assets/img/categories/daste-lebas-zir.webp', desc: 'ست‌های گیپور، دانتل و سوتین‌های راحت' },
-    { id: 'sleepwear', title: 'لباس خواب و راحتی', short: 'خواب و راحتی', img: 'assets/img/categories/daste-lebas-khab.webp', desc: 'ساتن، مخمل و پنبه برای شب‌های آرام' },
-    { id: 'kids', title: 'لباس بچه‌گانه', short: 'بچه‌گانه', img: 'assets/img/categories/daste-bachegooloo.webp', desc: 'پنبه نرم و رنگ‌های شاد برای کوچولوها' },
-    { id: 'accessories', title: 'اکسسوری', short: 'اکسسوری', img: 'assets/img/categories/daste-aksesori.webp', desc: 'کیف، هدبند، ماسک خواب و گیره مو' },
-    { id: 'socks', title: 'جوراب', short: 'جوراب', img: 'assets/img/categories/daste-jorab.webp', desc: 'جوراب پنبه‌ای، ساق‌بلند و جوراب شلواری' },
-    { id: 'sport', title: 'لباس ورزشی', short: 'ورزشی', img: 'assets/img/categories/daste-varzeshi.webp', desc: 'سوتین و ساق ورزشی برای تمرین روزانه' }
+    { id: 'w-lingerie', slug: 'lebas-zir-zananeh', group: 'lingerie', gender: 'women', title: 'لباس زیر زنانه', short: 'زیر زنانه', img: 'assets/img/categories/daste-lebas-zir.webp', desc: 'ست گیپور، دانتل و سوتین‌های راحت', guide: 'w-lingerie' },
+    { id: 'm-lingerie', slug: 'lebas-zir-mardaneh', group: 'lingerie', gender: 'men', title: 'لباس زیر مردانه', short: 'زیر مردانه', img: 'assets/img/categories/daste-lebas-zir-mardaneh.webp', desc: 'باکسرهات، زیرپوش رکابی و ست‌های نخی', guide: 'm-lingerie' },
+    { id: 'k-lingerie', slug: 'lebas-zir-bachegane', group: 'lingerie', gender: 'kids', title: 'لباس زیر بچه‌گانه', short: 'زیر بچه‌گانه', img: 'assets/img/categories/daste-bachegooloo.webp', desc: 'پنبه نرم و ضدحساسیت برای کوچولوها', guide: 'k-lingerie' },
+    { id: 'w-spring', slug: 'lebas-behare-zananeh', group: 'season', gender: 'women', season: 'spring', title: 'لباس بهاره زنانه', short: 'بهاره زنانه', img: 'assets/img/categories/daste-lebas-behare-zananeh.webp', desc: 'مانتو، شومیز و ست‌های نخی سبک', guide: 'w-clothes' },
+    { id: 'm-spring', slug: 'lebas-behare-mardaneh', group: 'season', gender: 'men', season: 'spring', title: 'لباس بهاره مردانه', short: 'بهاره مردانه', img: 'assets/img/categories/daste-lebas-behare-mardaneh.webp', desc: 'پیراهن نخی، سویشرت و شلوار پارچه‌ای', guide: 'm-clothes' },
+    { id: 'w-summer', slug: 'lebas-tabestane-zananeh', group: 'season', gender: 'women', season: 'summer', title: 'لباس تابستانه زنانه', short: 'تابستانه زنانه', img: 'assets/img/categories/daste-lebas-tabestane-zananeh.webp', desc: 'پیراهن، دامن و ست‌های نخی خنک', guide: 'w-clothes' },
+    { id: 'm-summer', slug: 'lebas-tabestane-mardaneh', group: 'season', gender: 'men', season: 'summer', title: 'لباس تابستانه مردانه', short: 'تابستانه مردانه', img: 'assets/img/categories/daste-lebas-tabestane-mardaneh.webp', desc: 'تی‌شرت، پیراهن کتان و شلوارک', guide: 'm-clothes' },
+    { id: 'w-autumn', slug: 'lebas-payize-zananeh', group: 'season', gender: 'women', season: 'autumn', title: 'لباس پاییزه زنانه', short: 'پاییزه زنانه', img: 'assets/img/categories/daste-lebas-payize-zananeh.webp', desc: 'بافت، بارانی سبک و شلوار پارچه‌ای', guide: 'w-clothes' },
+    { id: 'm-autumn', slug: 'lebas-payize-mardaneh', group: 'season', gender: 'men', season: 'autumn', title: 'لباس پاییزه مردانه', short: 'پاییزه مردانه', img: 'assets/img/categories/daste-lebas-payize-mardaneh.webp', desc: 'هودی، کاپشن سبک و شلوار جین', guide: 'm-clothes' },
+    { id: 'w-winter', slug: 'lebas-zemestane-zananeh', group: 'season', gender: 'women', season: 'winter', title: 'لباس زمستانه زنانه', short: 'زمستانه زنانه', img: 'assets/img/categories/daste-lebas-zemestane-zananeh.webp', desc: 'پالتو، بافت یقه اسکی و روپوش مخمل', guide: 'w-clothes' },
+    { id: 'm-winter', slug: 'lebas-zemestane-mardaneh', group: 'season', gender: 'men', season: 'winter', title: 'لباس زمستانه مردانه', short: 'زمستانه مردانه', img: 'assets/img/categories/daste-lebas-zemestane-mardaneh.webp', desc: 'پالتو، بافت ضخیم و سویشرت گرم', guide: 'm-clothes' }
   ];
 
   function c(name, hex) { return { name: name, hex: hex }; }
@@ -35,7 +40,7 @@
 
   var PRODUCTS = [
     p({
-      id: 'p01', slug: 'set-gipour-roze-talaee', name: 'ست سوتین و شورت گیپور «رُز طلایی»', cat: 'lingerie',
+      id: 'p01', slug: 'set-gipour-roze-talaee', name: 'ست سوتین و شورت گیپور «رُز طلایی»', cat: 'w-lingerie',
       price: 1480000, oldPrice: 1850000, rating: 4.9, reviews: 126, sold: 420, isNew: false,
       sizes: ['75B', '80B', '80C', '85B', '85C'],
       colors: [c('رز خاکی', '#c98a8f'), c('کرم شامپاینی', '#e9d3bd'), c('شکلاتی', '#7a5348')],
@@ -44,7 +49,7 @@
       features: ['کاپ فنردار با پد نازک و قابل برداشتن', 'بندهای قابل تنظیم و قزن دو ردیفه', 'حاشیه گیپور یک‌تکه بدون درز']
     }),
     p({
-      id: 'p02', slug: 'set-dantel-shabboo', name: 'ست لباس زیر دانتل «شب‌بو»', cat: 'lingerie',
+      id: 'p02', slug: 'set-dantel-shabboo', name: 'ست لباس زیر دانتل «شب‌بو»', cat: 'w-lingerie',
       price: 1290000, oldPrice: 1520000, rating: 4.8, reviews: 98, sold: 310, isNew: false,
       sizes: ['70B', '75B', '75C', '80B', '80C', '85B'],
       colors: [c('شیری', '#f3e9dc'), c('یاسی', '#cbb7d6'), c('صورتی', '#eab6c2')],
@@ -53,7 +58,7 @@
       features: ['بدون فنر و بدون عذاب', 'دور کشی نرم و بدون فشار', 'شورت هم‌ست با برش کلاسیک']
     }),
     p({
-      id: 'p03', slug: 'soutien-bidonfan-aram', name: 'سوتین بدون فنر «آرامش»', cat: 'lingerie',
+      id: 'p03', slug: 'soutien-bidonfan-aram', name: 'سوتین بدون فنر «آرامش»', cat: 'w-lingerie',
       price: 685000, oldPrice: null, rating: 4.7, reviews: 154, sold: 520, isNew: false, hot: true,
       sizes: ['75', '80', '85', '90', '95'],
       colors: [c('نود', '#e3bfa8'), c('کرم', '#ecdfce'), c('مشکی', '#3b3335')],
@@ -62,7 +67,7 @@
       features: ['بدون فنر و بدون اسفنج ضخیم', 'کاپ یک‌تکه و نامرئی زیر تی‌شرت', 'بند شانه‌ای پهن و بدون لغزش']
     }),
     p({
-      id: 'p04', slug: 'set-nimtane-morvarid', name: 'ست نیم‌تنه و شورت «مروارید»', cat: 'lingerie',
+      id: 'p04', slug: 'set-nimtane-morvarid', name: 'ست نیم‌تنه و شورت «مروارید»', cat: 'w-lingerie',
       price: 1150000, oldPrice: null, rating: 4.8, reviews: 73, sold: 210, isNew: true,
       sizes: ['S', 'M', 'L', 'XL'],
       colors: [c('صدفی', '#f4efe6'), c('صورتی چرک', '#e8c4c8')],
@@ -71,34 +76,7 @@
       features: ['بندهای نازک با مهره‌های تزئینی', 'ساتن مات و ضدچین‌خوردگی', 'قابلیت ست‌کردن با شورت‌های دیگر']
     }),
     p({
-      id: 'p05', slug: 'short-panbe-nafas', name: 'شورت زنانه پنبه‌ای «نفس» (بسته ۳ عددی)', cat: 'lingerie',
-      price: 420000, oldPrice: null, rating: 4.6, reviews: 201, sold: 610, isNew: false, hot: true,
-      sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-      colors: [c('پک پاستلی', '#f0cdd3'), c('پک کرم', '#eadfce')],
-      desc: 'سه عدد شورت پنبه‌ای با کش نرم و دوخت بدون درز؛ انتخاب محبوب برای استفاده روزانه و روزهای گرم.',
-      material: '۹۵٪ پنبه، ۵٪ الاستان', care: 'قابل شست‌وشو در ماشین با دور ملایم',
-      features: ['پنبه تنفس‌پذیر و ضدحساسیت', 'کش پهن که روی پوست خط نمی‌اندازد', 'بسته‌بندی سه‌عددی در سه رنگ هماهنگ']
-    }),
-    p({
-      id: 'p06', slug: 'set-toori-yas', name: 'ست توری «یاس»', cat: 'lingerie',
-      price: 980000, oldPrice: 1180000, rating: 4.7, reviews: 86, sold: 190, isNew: false,
-      sizes: ['75B', '80B', '80C', '85B', '85C'],
-      colors: [c('بنفش دودی', '#9c7d8b'), c('یاسی روشن', '#d8c3d8'), c('کرم', '#eee1d3')],
-      desc: 'توری گل‌برجسته با گلدوزی ظریف و حاشیه دندانه‌دار؛ سبک و لطیف با دوام بالا.',
-      material: 'توری پلی‌استر کش‌دار با آستر نخی', care: 'دستی، بدون چنگ‌زدن و آب‌کشی',
-      features: ['گلدوزی گل‌برجسته روی توری', 'کاپ سه‌تکه با فرم طبیعی', 'ست کامل با شورت هم‌طرح']
-    }),
-    p({
-      id: 'p07', slug: 'lebas-khab-satin-mahrokh', name: 'لباس خواب ساتن «ماه‌رخ»', cat: 'sleepwear',
-      price: 1680000, oldPrice: null, rating: 4.9, reviews: 112, sold: 280, isNew: false, hot: true,
-      sizes: ['S', 'M', 'L', 'XL'],
-      colors: [c('شامپاینی', '#e7c9a5'), c('صورتی', '#edb8bf'), c('کرم', '#f1e6d6')],
-      desc: 'پیراهن خواب بلند ساتن با یقه دانتل و برش آزاد؛ خنک، سبک و خوش‌افت روی بدن.',
-      material: 'ساتن ابریشمی درجه یک', care: 'شست‌وشوی دستی با آب خنک، اتوی ملایم از پشت',
-      features: ['یقه و لبه آستین با دانتل', 'درزهای کشیده که روی پوست اذیت نمی‌کند', 'برش آزاد و راحت برای خواب']
-    }),
-    p({
-      id: 'p08', slug: 'set-rahatee-cream', name: 'ست راحتی کراپ و شلوار «کرم»', cat: 'sleepwear',
+      id: 'p08', slug: 'set-rahatee-cream', name: 'ست کراپ و شلوارک تابستانه «کرم»', cat: 'w-summer',
       price: 1150000, oldPrice: 1390000, rating: 4.7, reviews: 67, sold: 230, isNew: false,
       sizes: ['S', 'M', 'L', 'XL'],
       colors: [c('کرم', '#efe3d1'), c('صورتی', '#f0c7cb'), c('سبز نعنایی', '#cfdccb')],
@@ -107,7 +85,7 @@
       features: ['بافت ریب نرم و کشسان', 'کمر کش‌دار با بند پاپیون', 'قابل استفاده به‌صورت ست یا جدا']
     }),
     p({
-      id: 'p09', slug: 'ropoosh-makhmal-zemestan', name: 'روپوش خواب مخمل «زمستان»', cat: 'sleepwear',
+      id: 'p09', slug: 'ropoosh-makhmal-zemestan', name: 'روپوش مخمل زمستانه «زمستان»', cat: 'w-winter',
       price: 1890000, oldPrice: null, rating: 4.8, reviews: 54, sold: 140, isNew: true,
       sizes: ['S', 'M', 'L', 'XL'],
       colors: [c('رز چرک', '#c68d98'), c('کرم', '#ece0d0')],
@@ -116,7 +94,7 @@
       features: ['جیب‌های دوطرفه', 'کمربند جدا با دوخت تقویت‌شده', 'ماسک خواب هم‌رنگ به‌عنوان هدیه']
     }),
     p({
-      id: 'p10', slug: 'set-rahatee-nakhi-nasim', name: 'ست لباس راحتی نخی «نسیم»', cat: 'sleepwear',
+      id: 'p10', slug: 'set-rahatee-nakhi-nasim', name: 'ست راحتی نخی بهاره «نسیم»', cat: 'w-spring',
       price: 890000, oldPrice: null, rating: 4.6, reviews: 91, sold: 260, isNew: false,
       sizes: ['S', 'M', 'L', 'XL'],
       colors: [c('آبی پودری', '#b9cfe3'), c('صورتی', '#f0c9cf'), c('کرم', '#efe4d3')],
@@ -125,16 +103,7 @@
       features: ['دکمه‌های صدفی', 'برش آزاد و خنک', 'دوخت تمیز با حاشیه کنتراست']
     }),
     p({
-      id: 'p11', slug: 'pirahan-khab-dantel-shabafrooz', name: 'پیراهن خواب دانتل «شب‌افروز»', cat: 'sleepwear',
-      price: 1350000, oldPrice: 1590000, rating: 4.8, reviews: 61, sold: 170, isNew: false,
-      sizes: ['S', 'M', 'L'],
-      colors: [c('شیری', '#f2e8da'), c('صورتی', '#ecbcc5')],
-      desc: 'پیراهن خواب کوتاه با بدنه دانتل و لبه ساتن؛ لطیف، سبک و مناسب ماه‌عسل و شب‌های خاص.',
-      material: 'دانتل با آستر ساتن', care: 'شست‌وشوی دستی با مایع ملایم',
-      features: ['بندهای قابل تنظیم', 'لبه دانتل دندانه‌دار', 'برش نیمه‌جذب و راحت']
-    }),
-    p({
-      id: 'p12', slug: 'set-zir-bachegooloo-kuchulu', name: 'ست لباس زیر بچه‌گانه «کوچولو»', cat: 'kids',
+      id: 'p12', slug: 'set-zir-bachegooloo-kuchulu', name: 'ست زیرپوش و زیرشلواری بچه‌گانه «کوچولو»', cat: 'k-lingerie',
       price: 285000, oldPrice: null, rating: 4.9, reviews: 83, sold: 340, isNew: false, hot: true,
       sizes: ['۲-۳ سال', '۴-۵ سال', '۶-۷ سال'],
       colors: [c('صورتی', '#f2bcc6'), c('کرم', '#f0e6d6')],
@@ -143,7 +112,7 @@
       features: ['بدون رنگ‌های شیمیایی مضر', 'کش نرم و بدون فشار', 'پاپیون کوچک و بادوام']
     }),
     p({
-      id: 'p13', slug: 'set-rahatee-bachegooloo-abi', name: 'ست راحتی بچه‌گانه «آبی کوچک»', cat: 'kids',
+      id: 'p13', slug: 'set-rahatee-bachegooloo-abi', name: 'ست زیرپوش و شلوارک بچه‌گانه «آبی کوچک»', cat: 'k-lingerie',
       price: 465000, oldPrice: 560000, rating: 4.8, reviews: 49, sold: 150, isNew: false,
       sizes: ['۲-۳ سال', '۴-۵ سال', '۶-۷ سال', '۸-۹ سال'],
       colors: [c('آبی', '#b7cde2'), c('صورتی', '#f2c3cb')],
@@ -152,109 +121,235 @@
       features: ['دکمه‌های فشاری آسان', 'حاشیه‌های نرم بدون خراش', 'رنگ‌بندی ثابت پس از شست‌وشو']
     }),
     p({
-      id: 'p14', slug: 'jorab-bachegooloo-shad', name: 'جوراب بچه‌گانه طرح‌دار «شاد» (بسته ۳ عددی)', cat: 'kids',
-      price: 165000, oldPrice: null, rating: 4.7, reviews: 76, sold: 290, isNew: false,
-      sizes: ['۱-۲ سال', '۳-۴ سال', '۵-۶ سال'],
-      colors: [c('پک پاستلی', '#f3d2d6')],
-      desc: 'سه جفت جوراب پنبه‌ای با طرح خرگوش و ستاره؛ لبه کش‌دار نرم که روی ساق پا خط نمی‌اندازد.',
-      material: '۸۰٪ پنبه، ۱۸٪ پلی‌استر، ۲٪ الاستان', care: 'ماشین با دور ملایم، خشک‌کردن در سایه',
-      features: ['طرح‌های بافت‌شده (نه چاپی)', 'پنجه و پاشنه تقویت‌شده', 'سه رنگ شاد در یک بسته']
+      id: 'p25', slug: 'boxer-mardaneh-aseude', name: 'باکسرهات پنبه‌ای مردانه «آسوده» (بسته ۲ عددی)', cat: 'm-lingerie',
+      price: 480000, oldPrice: 580000, rating: 4.8, reviews: 64, sold: 260, isNew: false, hot: true,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('ذغالی', '#3f3a3d'), c('کرم', '#ece1d0')],
+      desc: 'دو عدد باکسرهات پنبه‌ای با کش پهن و برش راحت؛ برای روزهای کاری و باشگاه، بدون خط‌افتادگی و بدون فشار روی پوست.',
+      material: '۹۵٪ پنبه، ۵٪ الاستان', care: 'ماشین با دور ملایم و آب سرد',
+      features: ['کش کمر پهن و بدون لغزش', 'درزهای تخت و بدون خراش', 'بسته‌بندی دوعددی در دو رنگ']
     }),
     p({
-      id: 'p15', slug: 'kif-arayeshi-makhmal', name: 'کیف لوازم آرایشی مخمل «پرنسس»', cat: 'accessories',
-      price: 390000, oldPrice: null, rating: 4.8, reviews: 58, sold: 180, isNew: false,
-      sizes: ['تک‌سایز'],
-      colors: [c('صورتی مخملی', '#dba6b1'), c('کرم', '#e9dccb')],
-      desc: 'کیف مخمل با زیپ طلایی و منگوله تزئینی؛ جمع‌وجور، شیک و مناسب سفر و کیف روزمره.',
-      material: 'مخمل درجه یک با آستر ساتن', care: 'شست‌وشوی دستی با اسفنج نمدار',
-      features: ['زیپ طلایی با منگوله', 'آستر ضدلک', 'ابعاد ۲۲×۱۴×۸ سانتی‌متر']
+      id: 'p26', slug: 'zirpush-rakabi-mardaneh', name: 'زیرپوش رکابی مردانه «خنک» (بسته ۲ عددی)', cat: 'm-lingerie',
+      price: 390000, oldPrice: null, rating: 4.7, reviews: 52, sold: 190, isNew: true,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('سفید', '#f4efe8'), c('طوسی روشن', '#c9c4c2')],
+      desc: 'دو عدد زیرپوش رکابی نخی با بافت تنفس‌پذیر و یقه گرد؛ زیر پیراهن و تی‌شرت دیده نمی‌شود و در گرما خنک می‌ماند.',
+      material: '۱۰۰٪ پنبه ریب', care: 'ماشین با دور ملایم، خشک‌کردن در سایه',
+      features: ['بافت ریب کشی و نفس‌کش', 'یقه و حلقه آستین بدون کشیدگی', 'بسته‌بندی دوعددی سفید و طوسی']
     }),
     p({
-      id: 'p16', slug: 'set-headband-mask-scrunchie', name: 'ست هدبند، ماسک خواب و کش مو ساتن «رویا»', cat: 'accessories',
-      price: 320000, oldPrice: 390000, rating: 4.7, reviews: 64, sold: 220, isNew: false,
-      sizes: ['تک‌سایز'],
-      colors: [c('صورتی', '#efb9c3'), c('کرم', '#efe2d0')],
-      desc: 'ست کامل ساتن شامل هدبند گره‌دار، ماسک خواب با حاشیه مروارید و دو کش مو؛ هدیه‌ای دوست‌داشتنی.',
-      material: 'ساتن مات با کش داخلی نرم', care: 'شست‌وشوی دستی با آب سرد',
-      features: ['کش نرم که مو را نمی‌شکند', 'ماسک خواب با بند قابل تنظیم', 'بسته‌بندی هدیه']
+      id: 'p27', slug: 'set-zirpush-boxer-mardaneh', name: 'ست زیرپوش و باکسرهات مردانه «کلاسیک»', cat: 'm-lingerie',
+      price: 690000, oldPrice: 820000, rating: 4.8, reviews: 41, sold: 140, isNew: false,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('سفید و ذغالی', '#4a4447'), c('کرم', '#eadfce')],
+      desc: 'ست هماهنگ زیرپوش نخی و باکسرهات با دوخت تمیز؛ هدیه‌ای کاربردی برای آقایان که به راحتی روزانه اهمیت می‌دهند.',
+      material: '۹۵٪ پنبه، ۵٪ الاستان', care: 'ماشین با دور ملایم، بدون سفیدکننده',
+      features: ['ست کامل زیرپوش و باکسرهات', 'کش نرم و بدون ایجاد حساسیت', 'ارائه در بسته‌بندی هدیه']
     }),
     p({
-      id: 'p17', slug: 'gire-moo-morvaridi-sadaf', name: 'ست گیره مو مرواریدی «صدف» (۴ عددی)', cat: 'accessories',
-      price: 210000, oldPrice: null, rating: 4.8, reviews: 41, sold: 130, isNew: true,
-      sizes: ['تک‌سایز'],
-      colors: [c('مروارید کرم', '#f1e8dc'), c('طلایی', '#d8b77a')],
-      desc: 'چهار گیره مو با مهره‌های مروارید و پایه طلایی؛ محکم، سبک و مناسب موهای نازک و ضخیم.',
-      material: 'آلیاژ طلایی‌رنگ با مهره مروارید مصنوعی', care: 'دور از رطوبت و عطر نگهداری شود',
-      features: ['فنر محکم و بدون کشیدگی مو', '۴ طرح مکمل در یک جعبه', 'مناسب مهمانی و استفاده روزمره']
+      id: 'p28', slug: 'set-zirpush-bachegane-setareh', name: 'ست زیرپوش و باکسرهات بچه‌گانه «ستاره»', cat: 'k-lingerie',
+      price: 320000, oldPrice: null, rating: 4.8, reviews: 37, sold: 160, isNew: false,
+      sizes: ['۲-۳ سال', '۴-۵ سال', '۶-۷ سال', '۸-۹ سال'],
+      colors: [c('آبی', '#b7cde2'), c('کرم', '#f0e6d6')],
+      desc: 'ست زیرپوش و باکسرهات پنبه‌ای برای پسران کوچک؛ کش نرم و دوخت بدون درز اضافه که در بازی و خواب اذیتشان نکند.',
+      material: '۱۰۰٪ پنبه ارگانیک', care: 'ماشین با آب سرد و شوینده ملایم',
+      features: ['پنبه ضدحساسیت و تنفس‌پذیر', 'کش نرم و بدون فشار', 'سایزبندی بر اساس سن و قد کودک']
     }),
     p({
-      id: 'p18', slug: 'jorab-saghe-boland-panbezari', name: 'جوراب ساق‌بلند پنبه‌ای «پنبه‌زار» (بسته ۳ عددی)', cat: 'socks',
-      price: 245000, oldPrice: null, rating: 4.7, reviews: 88, sold: 310, isNew: false,
-      sizes: ['۳۶-۳۸', '۳۹-۴۰', '۴۱-۴۲'],
-      colors: [c('پک کرم و صورتی', '#efd0d2'), c('پک کرم', '#eadfce')],
-      desc: 'سه جفت جوراب ساق‌بلند با بافت ریب پنبه‌ای؛ گرم، تنفس‌پذیر و بدون کشیدگی زانو.',
-      material: '۸۰٪ پنبه، ۱۸٪ پلی‌استر، ۲٪ الاستان', care: 'ماشین با دور ملایم',
-      features: ['کش نرم و بدون فشار', 'پاشنه و پنجه تقویت‌شده', 'سه رنگ خنثی و قابل ست‌کردن']
-    }),
-    p({
-      id: 'p19', slug: 'jorab-machi-tarhdar', name: 'جوراب مچی طرح‌دار «رنگین» (بسته ۵ عددی)', cat: 'socks',
-      price: 195000, oldPrice: 240000, rating: 4.6, reviews: 102, sold: 380, isNew: false,
-      sizes: ['۳۶-۳۸', '۳۹-۴۰'],
-      colors: [c('پک پاستلی', '#cfe3d6'), c('پک صورتی', '#f2c9d0')],
-      desc: 'پنج جفت جوراب مچی در رنگ‌های پاستلی با گل‌های ریز گلدوزی‌شده؛ سبک و خنک برای بهار و تابستان.',
-      material: '۷۵٪ پنبه، ۲۳٪ پلی‌استر، ۲٪ الاستان', care: 'ماشین با دور ملایم',
-      features: ['گلدوزی دست‌دوز روی مچ', 'لبه دندانه‌دار نرم', 'پنج رنگ متفاوت در یک بسته']
-    }),
-    p({
-      id: 'p20', slug: 'jorab-shalvari-matt', name: 'جوراب شلواری مات «ابریشم»', cat: 'socks',
-      price: 165000, oldPrice: null, rating: 4.5, reviews: 117, sold: 450, isNew: false,
-      sizes: ['۳۶-۴۰', '۴۱-۴۴'],
-      colors: [c('مشکی', '#3a3336'), c('نود', '#dfc0aa')],
-      desc: 'جوراب شلواری مات با کمر بلند و پنجه نامرئی؛ بادوام، بدون خط‌افتادگی و مناسب استفاده روزمره و مجلسی.',
-      material: 'میکروفایبر با الیاف تقویت‌شده', care: 'شست‌وشوی دستی با آب سرد، بدون آب‌گیری',
-      features: ['کمر بلند و بدون لغزش', 'پنجه نامرئی و ضدپاره‌شدگی', 'مات و یکدست روی پا']
-    }),
-    p({
-      id: 'p21', slug: 'jorab-nimsagh-varzeshi', name: 'جوراب نیم‌ساق ورزشی «پرش» (بسته ۳ عددی)', cat: 'socks',
-      price: 230000, oldPrice: null, rating: 4.7, reviews: 59, sold: 200, isNew: false,
-      sizes: ['۳۶-۳۸', '۳۹-۴۲'],
-      colors: [c('پک سفید، صورتی، طوسی', '#e6dfe1'), c('پک صورتی', '#eec3cb')],
-      desc: 'سه جفت جوراب نیم‌ساق ورزشی با کوسن ضربه‌گیر در کف پا؛ مناسب باشگاه، پیاده‌روی و دویدن.',
-      material: '۷۰٪ پنبه، ۲۵٪ پلی‌استر، ۵٪ الاستان', care: 'ماشین با دور ملایم',
-      features: ['کوسن ضربه‌گیر در کف و پاشنه', 'بافت مش برای تهویه هوا', 'کش فنری که در تمرین لغزش نمی‌کند']
-    }),
-    p({
-      id: 'p22', slug: 'soutien-varzeshi', name: 'سوتین ورزشی «پرانرژی»', cat: 'sport',
-      price: 590000, oldPrice: 690000, rating: 4.8, reviews: 94, sold: 270, isNew: false,
+      id: 'p29', slug: 'mantou-sabok-behare-nastaran', name: 'مانتوی سبک بهاره زنانه «نسترن»', cat: 'w-spring',
+      price: 1280000, oldPrice: 1490000, rating: 4.8, reviews: 58, sold: 170, isNew: true,
       sizes: ['S', 'M', 'L', 'XL'],
-      colors: [c('رز خاکی', '#c98490'), c('مشکی', '#3b3335'), c('کرم', '#eadccb')],
-      desc: 'سوتین ورزشی با پشت ضربدری و کش زیرسینه پهن؛ حمایت بالا برای تمرین‌های متوسط و شدید.',
-      material: 'پارچه کشی خشک‌کن سریع، ۲۰٪ الاستان', care: 'شست‌وشوی دستی، بدون نرم‌کننده',
-      features: ['حمایت متوسط تا بالا', 'پدهای قابل برداشتن', 'بافت مش در پشت برای تهویه']
+      colors: [c('کرم', '#e9dcc9'), c('رز چرک', '#d9a7ae'), c('سبز نعنایی', '#c9d6c3')],
+      desc: 'مانتوی سبک و خوش‌افت با جیب‌های دوطرفه؛ برای روزهای خنک بهار و پیاده‌روی عصرگاهی، با پارچه‌ای که چین نمی‌خورد.',
+      material: 'پارچه کشی سبک، ۵٪ الاستان', care: 'شست‌وشوی دستی یا ماشین با دور ملایم',
+      features: ['برش آزاد و پوشیده تا زیر زانو', 'جیب‌های دوطرفه و دکمه‌های هم‌رنگ', 'قابل شست‌وشو و اتوی ملایم']
     }),
     p({
-      id: 'p23', slug: 'sag-varzeshi', name: 'ساق ورزشی مجلسی «فیت»', cat: 'sport',
-      price: 480000, oldPrice: null, rating: 4.7, reviews: 63, sold: 210, isNew: false,
+      id: 'p30', slug: 'shomiz-nakhi-behare-ghoghnoos', name: 'شومیز نخی بهاره زنانه «شقایق»', cat: 'w-spring',
+      price: 690000, oldPrice: 790000, rating: 4.7, reviews: 46, sold: 150, isNew: false,
       sizes: ['S', 'M', 'L', 'XL'],
-      colors: [c('رز خاکی', '#c98490'), c('کرم', '#eadccb'), c('مشکی', '#3b3335')],
-      desc: 'ساق ورزشی کمر بلند با بافت بدون درز و حالت‌دهی ملایم؛ از باشگاه تا پیاده‌روی عصرگاهی همراه شماست.',
-      material: 'نایلون کشی بدون درز، ۲۵٪ الاستان', care: 'ماشین با دور ملایم، بدون سفیدکننده',
-      features: ['کمر بلند و بدون لغزش', 'دوخت بدون درز و بدون خط', 'جیب مخفی کوچک برای کلید']
+      colors: [c('کرم گلدار', '#f0e3d3'), c('صورتی', '#ecc3ca')],
+      desc: 'شومیز نخی با طرح گل‌های ریز و آستین بلند؛ سبک، خنک و مناسب محل کار، مهمانی و سفرهای بهاری.',
+      material: '۱۰۰٪ پنبه', care: 'ماشین با دور ملایم، اتوی ملایم از پشت',
+      features: ['طرح گل‌دار ریز و ثابت', 'دکمه‌های صدفی و دوخت تمیز', 'برش آزاد و راحت روی بدن']
     }),
     p({
-      id: 'p24', slug: 'set-varzeshi', name: 'ست ورزشی «دویدن صبح»', cat: 'sport',
-      price: 1290000, oldPrice: 1490000, rating: 4.9, reviews: 45, sold: 120, isNew: true,
+      id: 'p31', slug: 'pirahan-tabestane-sahel', name: 'پیراهن تابستانه نخی زنانه «ساحل»', cat: 'w-summer',
+      price: 890000, oldPrice: 1050000, rating: 4.8, reviews: 71, sold: 230, isNew: false, hot: true,
       sizes: ['S', 'M', 'L', 'XL'],
-      colors: [c('صورتی و کرم', '#efc0c7'), c('رز و طوسی', '#cf9aa2')],
-      desc: 'ست هماهنگ تاپ ورزشی و ساق کمر بلند با پارچه سبک و زودخشک؛ برای دویدن، یوگا و تمرین‌های روزانه.',
-      material: 'پارچه زودخشک با الیاف بازیافتی', care: 'شست‌وشوی دستی یا ماشین با دور ملایم',
-      features: ['تاپ با بندهای قابل تنظیم', 'ساق با کش کمر پهن', 'رنگ‌بندی هماهنگ و مقاوم در برابر عرق']
+      colors: [c('صورتی', '#f2c3cb'), c('کرم', '#f0e6d6')],
+      desc: 'پیراهن تابستانه نخی با برش آزاد و کمربند پارچه‌ای؛ خنک، سبک و خوش‌افت برای روزهای گرم و سفرهای تابستانی.',
+      material: '۱۰۰٪ پنبه نرم', care: 'ماشین با دور ملایم، خشک‌کردن در سایه',
+      features: ['پارچه نخی نفس‌کش', 'کمربند پارچه‌ای جدا و قابل گره', 'برش آزاد تا زیر زانو']
+    }),
+    p({
+      id: 'p32', slug: 'daman-tabestane-niloofar', name: 'دامن بلند تابستانه زنانه «نیلوفر»', cat: 'w-summer',
+      price: 760000, oldPrice: null, rating: 4.6, reviews: 39, sold: 120, isNew: false,
+      sizes: ['S', 'M', 'L', 'XL'],
+      colors: [c('کرم گلدار', '#f1e5d4'), c('صورتی چرک', '#e8c4c8')],
+      desc: 'دامن بلند و خوش‌رقص با کمر کش‌دار و طرح گل‌های ریز؛ با یک تی‌شرت ساده یا شومیز نخی، استایل تابستانی کامل می‌شود.',
+      material: 'ویل نخی سبک با آستر کوتاه', care: 'شست‌وشوی دستی با آب خنک',
+      features: ['کمر کش‌دار با بند پاپیون', 'آستر کوتاه و بدون چسبندگی', 'برش کلوش و خوش‌افت']
+    }),
+    p({
+      id: 'p33', slug: 'boluz-baft-payize-mehregan', name: 'بلوز بافت پاییزه زنانه «مهرگان»', cat: 'w-autumn',
+      price: 830000, oldPrice: 960000, rating: 4.7, reviews: 44, sold: 130, isNew: false,
+      sizes: ['S', 'M', 'L', 'XL'],
+      colors: [c('رز چرک', '#d79aa4'), c('کرم', '#ece0d0')],
+      desc: 'بلوز بافت ریب با یقه گرد و آستین بلند؛ گرمای ملایم پاییز را با نرمی و لطافت ترکیب می‌کند و با شلوار پارچه‌ای و جین ست می‌شود.',
+      material: 'بافت ریب اکریلیک نرم', care: 'شست‌وشوی دستی با آب خنک، خشک‌کردن خوابیده',
+      features: ['بافت ریب کشی و سبک', 'یقه و مچ دنده‌باف', 'قابل ست‌کردن با شلوار پارچه‌ای «رها»']
+    }),
+    p({
+      id: 'p34', slug: 'shalvar-parchei-payize-raha', name: 'شلوار پارچه‌ای پاییزه زنانه «رها»', cat: 'w-autumn',
+      price: 720000, oldPrice: null, rating: 4.6, reviews: 33, sold: 110, isNew: false,
+      sizes: ['S', 'M', 'L', 'XL'],
+      colors: [c('شتری', '#d3b08d'), c('مشکی', '#3b3335'), c('کرم', '#e9dcc9')],
+      desc: 'شلوار پارچه‌ای دم‌پا با کمر کش‌دار و جیب‌های دوطرفه؛ سبک، خوش‌ایست و مناسب روزهای کاری پاییز.',
+      material: 'پارچه کرپ مخلوط با آستر', care: 'ماشین با دور ملایم، اتو از پشت',
+      features: ['کمر کش‌دار با بند قابل تنظیم', 'جیب‌های دوطرفه', 'دم‌پای رو به گشاد و خوش‌افت']
+    }),
+    p({
+      id: 'p35', slug: 'barani-payize-baran', name: 'بارانی سبک پاییزه زنانه «باران»', cat: 'w-autumn',
+      price: 1590000, oldPrice: 1890000, rating: 4.8, reviews: 49, sold: 95, isNew: false, hot: true,
+      sizes: ['S', 'M', 'L', 'XL'],
+      colors: [c('کرم', '#e6d6bd'), c('رز خاکی', '#c98a8f')],
+      desc: 'بارانی سبک و ضدآب با کلاه و کمربند؛ جلوی باد و باران پاییزی را می‌گیرد و جمع‌وجور تا می‌شود.',
+      material: 'پارچه ضدآب با آستر مش', care: 'دستی با آب سرد، بدون خشک‌کن',
+      features: ['کلاه تاشو و جیب‌های زیپ‌دار', 'کمربند جدا و بند مچ تنظیم‌پذیر', 'جمع‌وجور و مناسب سفر']
+    }),
+    p({
+      id: 'p36', slug: 'palto-zemestane-baraf', name: 'پالتوی زمستانه زنانه «برف»', cat: 'w-winter',
+      price: 2350000, oldPrice: 2790000, rating: 4.9, reviews: 52, sold: 85, isNew: false, hot: true,
+      sizes: ['S', 'M', 'L', 'XL'],
+      colors: [c('شتری', '#d3b08d'), c('صورتی چرک', '#e3b7bd')],
+      desc: 'پالتوی جلوبسته با یقه برگردان و کمربند؛ گرم، شیک و پوشیده برای سردترین روزهای زمستان، با پارچه‌ای که پرز نمی‌دهد.',
+      material: 'فوتر پشمی مخلوط با آستر', care: 'خشک‌شویی یا شست‌وشوی دستی با آب سرد',
+      features: ['یقه برگردان و کمربند هم‌رنگ', 'جیب‌های مخفی دوطرفه', 'برش بلند تا زیر زانو']
+    }),
+    p({
+      id: 'p37', slug: 'pullover-yaghe-asaki-garm', name: 'بافت یقه اسکی زمستانه زنانه «گرم»', cat: 'w-winter',
+      price: 980000, oldPrice: null, rating: 4.7, reviews: 40, sold: 100, isNew: true,
+      sizes: ['S', 'M', 'L', 'XL'],
+      colors: [c('کرم', '#efe3d1'), c('رز چرک', '#d79aa4')],
+      desc: 'بافت ضخیم یقه اسکی با بافت درشت؛ گرمای زمستان را با استایلی ساده و دلنشین به خانه و بیرون می‌آورد.',
+      material: 'بافت ضخیم پشمی مخلوط', care: 'شست‌وشوی دستی، خشک‌کردن خوابیده',
+      features: ['یقه اسکی بلند و نرم', 'بافت درشت و گرم', 'دم‌پای کش‌باف']
+    }),
+    p({
+      id: 'p38', slug: 'pirahan-nakhi-behare-aram', name: 'پیراهن نخی بهاره مردانه «آرام»', cat: 'm-spring',
+      price: 820000, oldPrice: 950000, rating: 4.7, reviews: 38, sold: 120, isNew: false,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('آبی روشن', '#b9cfe3'), c('سفید', '#f4efe8')],
+      desc: 'پیراهن نخی آستین بلند با یقه کلاسیک و دوخت تمیز؛ برای محل کار و بیرون‌رفتن‌های بهاری راحت و مرتب می‌ماند.',
+      material: '۱۰۰٪ پنبه', care: 'ماشین با دور ملایم، اتوی ملایم',
+      features: ['یقه دوخته‌شده و فرم‌دار', 'دوخت و دکمه‌های تقویت‌شده', 'برش راحت روی سرشانه و کمر']
+    }),
+    p({
+      id: 'p39', slug: 'sweatshirt-behare-kooh', name: 'سویشرت کلاه‌دار بهاره مردانه «کوه»', cat: 'm-spring',
+      price: 960000, oldPrice: null, rating: 4.6, reviews: 31, sold: 105, isNew: true,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('طوسی', '#b9b4b2'), c('کرم', '#e9dcc9')],
+      desc: 'سویشرت کلاه‌دار با زیپ و پارچه دورس نرم؛ برای صبح‌های خنک بهار و سفرهای آخر هفته.',
+      material: 'دورس پنبه‌ای، ۵٪ الاستان', care: 'ماشین با دور ملایم، خشک‌کردن در سایه',
+      features: ['کلاه دو لایه و زیپ تمام‌قد', 'جیب کانگورویی بزرگ', 'مچ و کمر کش‌باف']
+    }),
+    p({
+      id: 'p40', slug: 'shalvar-parchei-behare-shib', name: 'شلوار پارچه‌ای بهاره مردانه «شیب»', cat: 'm-spring',
+      price: 780000, oldPrice: null, rating: 4.6, reviews: 29, sold: 95, isNew: false,
+      sizes: ['۳۰', '۳۲', '۳۴', '۳۶'],
+      colors: [c('شتری', '#d3b08d'), c('ذغالی', '#4a4447')],
+      desc: 'شلوار پارچه‌ای چهارفصل با کمر دکمه‌دار و برش مستقیم؛ هم برای محل کار و هم برای بیرون‌رفتن‌های روزمره.',
+      material: 'پارچه کرپ مخلوط', care: 'ماشین با دور ملایم، اتو با دمای متوسط',
+      features: ['کمر دکمه‌دار با چین‌های مرتب', 'جیب‌های مورب دوطرفه', 'برش مستقیم و خوش‌ایست']
+    }),
+    p({
+      id: 'p41', slug: 'tshirt-nakhi-tabestane-khonak', name: 'تی‌شرت نخی تابستانه مردانه «خنک»', cat: 'm-summer',
+      price: 420000, oldPrice: 490000, rating: 4.7, reviews: 57, sold: 210, isNew: false, hot: true,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('کرم', '#efe3d1'), c('سفید', '#f4efe8'), c('صورتی چرک', '#e8c4c8')],
+      desc: 'تی‌شرت نخی یقه گرد با بافت خنک و دوخت تمیز؛ پایه‌ای برای استایل تابستانی که بعد از شست‌وشو هم فرم و رنگش می‌ماند.',
+      material: '۱۰۰٪ پنبه', care: 'ماشین با دور ملایم، آب سرد',
+      features: ['پنبه تنفس‌پذیر و خنک', 'یقه ریب که کش نمی‌آید', 'رنگ‌بندی ثابت']
+    }),
+    p({
+      id: 'p42', slug: 'pirahan-katan-tabestane-mardaneh', name: 'پیراهن کتان تابستانه مردانه «ساحل»', cat: 'm-summer',
+      price: 750000, oldPrice: null, rating: 4.6, reviews: 34, sold: 100, isNew: false,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('کرم', '#e9dcc9'), c('آبی روشن', '#b9cfe3')],
+      desc: 'پیراهن کتان با آستین کوتاه و یقه باز؛ سبک، خنک و خوش‌افت که برای ساحل، سفر و عصرهای گرم تابستان ساخته شده است.',
+      material: 'کتان مخلوط با ویسکوز', care: 'ماشین با دور ملایم، آب سرد',
+      features: ['کتان سبک و تنفس‌پذیر', 'یقه باز و آستین کوتاه', 'دکمه‌های چوبی و دوخت تمیز']
+    }),
+    p({
+      id: 'p43', slug: 'shalvarak-nakhi-tabestane-sabok', name: 'شلوارک نخی تابستانه مردانه «سبک»', cat: 'm-summer',
+      price: 520000, oldPrice: 590000, rating: 4.6, reviews: 43, sold: 150, isNew: false,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('سرمه‌ای', '#34445c'), c('شتری', '#d3b08d')],
+      desc: 'شلوارک نخی با کمر کش‌دار و بند تنظیم؛ راحت برای پیاده‌روی، سفر و روزهای گرم، با جیب‌های کاربردی.',
+      material: '۹۸٪ پنبه، ۲٪ الاستان', care: 'ماشین با دور ملایم',
+      features: ['کمر کش‌دار با بند تنظیم', 'جیب‌های کناره و پشت', 'برش راحت تا زیر زانو']
+    }),
+    p({
+      id: 'p44', slug: 'hoodie-payize-asr', name: 'هودی پاییزه مردانه «عصر»', cat: 'm-autumn',
+      price: 1180000, oldPrice: 1390000, rating: 4.8, reviews: 47, sold: 115, isNew: false, hot: true,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('قهوه‌ای', '#7a5a48'), c('کرم', '#e9dcc9')],
+      desc: 'هودی دورس با کلاه و بند تنظیم؛ گرم، نرم و مناسب عصرهای خنک پاییز و پوشیدن زیر کاپشن.',
+      material: 'دورس پنبه‌ای ضخیم', care: 'ماشین با دور ملایم، خشک‌کردن در سایه',
+      features: ['کلاه دو لایه با بند', 'جیب کانگورویی', 'مچ و کمر کش‌باف مقاوم']
+    }),
+    p({
+      id: 'p45', slug: 'kapshan-payize-bad', name: 'کاپشن سبک پاییزه مردانه «باد»', cat: 'm-autumn',
+      price: 1480000, oldPrice: null, rating: 4.7, reviews: 36, sold: 90, isNew: true,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('ذغالی', '#4a4447'), c('سرمه‌ای', '#34445c')],
+      desc: 'کاپشن سبک بادگیر با یقه ایستاده و زیپ تمام‌قد؛ جلوی باد پاییزی را می‌گیرد و جمع‌وجور جایی نمی‌گیرد.',
+      material: 'پارچه بادگیر با آستر مش', care: 'دستی با آب سرد، بدون خشک‌کن',
+      features: ['یقه ایستاده و کلاه مخفی', 'جیب‌های زیپ‌دار', 'مچ و کمر کش‌باف']
+    }),
+    p({
+      id: 'p46', slug: 'shalvar-jean-mardaneh', name: 'شلوار جین پاییزه مردانه «دیرین»', cat: 'm-autumn',
+      price: 990000, oldPrice: null, rating: 4.6, reviews: 40, sold: 130, isNew: false,
+      sizes: ['۳۰', '۳۲', '۳۴', '۳۶', '۳۸'],
+      colors: [c('آبی تیره', '#3d4e66'), c('مشکی', '#3b3335')],
+      desc: 'شلوار جین با پارچه کشی و برش مستقیم؛ هم با هودی و هم با پیراهن نخی ست می‌شود و در طول روز راحت می‌ماند.',
+      material: '۹۸٪ پنبه، ۲٪ الاستان', care: 'ماشین با آب سرد و پشت‌ورو',
+      features: ['پارچه جین کشی و خوش‌ایست', 'دوخت و جیب‌های تقویت‌شده', 'رنگ ثابت و بدون رنگ‌دهی']
+    }),
+    p({
+      id: 'p47', slug: 'palto-zemestane-mardaneh-dey', name: 'پالتوی زمستانه مردانه «دی»', cat: 'm-winter',
+      price: 2890000, oldPrice: 3390000, rating: 4.9, reviews: 44, sold: 70, isNew: false, hot: true,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('ذغالی', '#4a4447'), c('شتری', '#d3b08d')],
+      desc: 'پالتوی کلاسیک با یقه برگردان و برش بلند؛ گرمای زمستان را با استایلی رسمی و مرتب به شما می‌دهد.',
+      material: 'فوتر پشمی مخلوط با آستر', care: 'خشک‌شویی یا شست‌وشوی دستی',
+      features: ['یقه برگردان و دکمه‌های مات', 'جیب‌های دوطرفه و جیب داخلی', 'آستر کامل و گرم']
+    }),
+    p({
+      id: 'p48', slug: 'pullover-yaghe-asaki-kohestan', name: 'بافت یقه اسکی زمستانه مردانه «کوهستان»', cat: 'm-winter',
+      price: 1050000, oldPrice: null, rating: 4.7, reviews: 33, sold: 95, isNew: false,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('طوسی', '#b9b4b2'), c('سرمه‌ای', '#34445c')],
+      desc: 'بافت ضخیم یقه اسکی با بافت درشت؛ گرم، نرم و بدون خارش، مناسب روزهای سرد و سفرهای زمستانی.',
+      material: 'بافت پشمی مخلوط نرم', care: 'شست‌وشوی دستی، خشک‌کردن خوابیده',
+      features: ['یقه اسکی بلند و کش‌باف', 'بافت درشت و گرم', 'بدون خارش روی پوست']
+    }),
+    p({
+      id: 'p49', slug: 'sweatshirt-zemestane-barfi', name: 'سویشرت ضخیم زمستانه مردانه «برفی»', cat: 'm-winter',
+      price: 1250000, oldPrice: 1450000, rating: 4.8, reviews: 39, sold: 85, isNew: true,
+      sizes: ['M', 'L', 'XL', 'XXL'],
+      colors: [c('سرمه‌ای', '#34445c'), c('کرم', '#e9dcc9')],
+      desc: 'سویشرت آستردار با پارچه دورس ضخیم و یقه گرد؛ برای زمستان‌های سرد، زیر پالتو یا همراه با کاپشن.',
+      material: 'دورس سه‌نخ آستردار', care: 'ماشین با دور ملایم، آب سرد',
+      features: ['آستر کرکی و گرم', 'مچ و کمر کش‌باف', 'برش راحت و پوشیده']
     })
   ];
 
   var SIZE_GUIDE = [
     {
-      id: 'lingerie', title: 'سوتین و ست لباس زیر',
+      id: 'w-lingerie', title: 'لباس زیر زنانه',
       note: 'دور زیر سینه را با متر نواری و در حال بازدم اندازه بگیرید. اگر بین دو سایز بودید، سایز بزرگ‌تر را انتخاب کنید.',
       cols: ['سایز سوتین', 'دور زیر سینه (سانتی‌متر)', 'دور سینه (سانتی‌متر)'],
       rows: [
@@ -268,19 +363,18 @@
       ]
     },
     {
-      id: 'sleepwear', title: 'لباس خواب و راحتی',
-      note: 'برش این محصولات آزاد است. اگر استایل اورسایز دوست دارید، یک سایز بزرگ‌تر سفارش دهید.',
-      cols: ['سایز', 'دور سینه (سانتی‌متر)', 'دور باسن (سانتی‌متر)', 'قد مناسب (سانتی‌متر)'],
+      id: 'm-lingerie', title: 'لباس زیر مردانه',
+      note: 'دور کمر را از روی استخوان لگن و دور باسن را در بیشترین قسمت اندازه بگیرید. اگر بین دو سایز بودید، سایز بزرگ‌تر راحت‌تر است.',
+      cols: ['سایز', 'دور کمر (سانتی‌متر)', 'دور باسن (سانتی‌متر)'],
       rows: [
-        ['S', '۸۴ تا ۸۸', '۹۰ تا ۹۴', '۱۵۵ تا ۱۶۵'],
-        ['M', '۸۸ تا ۹۴', '۹۴ تا ۱۰۰', '۱۶۰ تا ۱۷۰'],
-        ['L', '۹۴ تا ۱۰۰', '۱۰۰ تا ۱۰۶', '۱۶۵ تا ۱۷۵'],
-        ['XL', '۱۰۰ تا ۱۰۸', '۱۰۶ تا ۱۱۴', '۱۶۸ تا ۱۷۸'],
-        ['XXL', '۱۰۸ تا ۱۱۶', '۱۱۴ تا ۱۲۲', '۱۷۰ تا ۱۸۰']
+        ['M', '۷۶ تا ۸۱', '۹۲ تا ۹۷'],
+        ['L', '۸۴ تا ۸۹', '۱۰۰ تا ۱۰۵'],
+        ['XL', '۹۱ تا ۹۷', '۱۰۸ تا ۱۱۳'],
+        ['XXL', '۹۹ تا ۱۰۴', '۱۱۶ تا ۱۲۱']
       ]
     },
     {
-      id: 'kids', title: 'لباس بچه‌گانه',
+      id: 'k-lingerie', title: 'لباس زیر بچه‌گانه',
       note: 'اندازه‌گیری را روی لباس نازک کودک انجام دهید و قد کودک را در نظر بگیرید.',
       cols: ['سن', 'قد (سانتی‌متر)', 'دور سینه (سانتی‌متر)', 'دور باسن (سانتی‌متر)'],
       rows: [
@@ -291,28 +385,26 @@
       ]
     },
     {
-      id: 'socks', title: 'جوراب',
-      note: 'طول کف پا را از پاشنه تا نوک انگشت شست اندازه بگیرید. جوراب‌های کشی تا نیم سایز انعطاف دارند.',
-      cols: ['سایز', 'طول کف پا (سانتی‌متر)'],
+      id: 'w-clothes', title: 'لباس زنانه (فصلی)',
+      note: 'برش لباس‌های زنانه پاتریک آزاد است. اگر استایل اورسایز دوست دارید، یک سایز بزرگ‌تر سفارش دهید.',
+      cols: ['سایز', 'دور سینه (سانتی‌متر)', 'دور کمر (سانتی‌متر)', 'دور باسن (سانتی‌متر)'],
       rows: [
-        ['۳۶ تا ۳۸', '۲۳ تا ۲۴'],
-        ['۳۹ تا ۴۰', '۲۵ تا ۲۶'],
-        ['۴۱ تا ۴۲', '۲۶ تا ۲۷'],
-        ['۴۳ تا ۴۴', '۲۷ تا ۲۸'],
-        ['جوراب بچه ۱ تا ۲ سال', '۱۲ تا ۱۴'],
-        ['جوراب بچه ۳ تا ۴ سال', '۱۵ تا ۱۷'],
-        ['جوراب بچه ۵ تا ۶ سال', '۱۸ تا ۱۹']
+        ['S', '۸۴ تا ۸۸', '۶۶ تا ۷۰', '۹۰ تا ۹۴'],
+        ['M', '۸۸ تا ۹۴', '۷۰ تا ۷۶', '۹۴ تا ۱۰۰'],
+        ['L', '۹۴ تا ۱۰۰', '۷۶ تا ۸۲', '۱۰۰ تا ۱۰۶'],
+        ['XL', '۱۰۰ تا ۱۰۸', '۸۲ تا ۹۰', '۱۰۶ تا ۱۱۴'],
+        ['XXL', '۱۰۸ تا ۱۱۶', '۹۰ تا ۹۸', '۱۱۴ تا ۱۲۲']
       ]
     },
     {
-      id: 'accessories', title: 'اکسسوری',
-      note: 'محصولات این دسته تک‌سایز هستند. ابعاد کیف لوازم آرایشی ۲۲×۱۴×۸ سانتی‌متر و دور هدبند ۵۴ تا ۵۸ سانتی‌متر است.',
-      cols: ['محصول', 'اندازه'],
+      id: 'm-clothes', title: 'لباس مردانه (فصلی)',
+      note: 'سایز شلوارها با عدد کمر مشخص می‌شود (۳۰ تا ۳۸). اندازه‌گیری را روی لباس نازک و در حال ایستادن انجام دهید.',
+      cols: ['سایز', 'دور سینه (سانتی‌متر)', 'دور کمر (سانتی‌متر)', 'قد مناسب (سانتی‌متر)'],
       rows: [
-        ['کیف لوازم آرایشی', '۲۲ × ۱۴ × ۸ سانتی‌متر'],
-        ['هدبند ساتن', 'دور ۵۴ تا ۵۸ سانتی‌متر (کشی)'],
-        ['ماسک خواب', 'بند قابل تنظیم'],
-        ['گیره مو مرواریدی', 'طول ۶ تا ۸ سانتی‌متر']
+        ['M', '۹۶ تا ۱۰۰', '۸۰ تا ۸۴', '۱۷۰ تا ۱۷۶'],
+        ['L', '۱۰۰ تا ۱۰۶', '۸۴ تا ۹۰', '۱۷۶ تا ۱۸۲'],
+        ['XL', '۱۰۶ تا ۱۱۲', '۹۰ تا ۹۶', '۱۸۲ تا ۱۸۸'],
+        ['XXL', '۱۱۲ تا ۱۱۸', '۹۶ تا ۱۰۴', '۱۸۸ تا ۱۹۴']
       ]
     }
   ];
