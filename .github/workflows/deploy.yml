@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download new build
         run: |
-          curl -sSL -o site.zip https://filebin.net/patrick-shop-20261230-ff6b678b/patrick-shop.zip
+          curl -sSL -o site.zip https://filebin.net/patrick-shop-20261230-6797dcad/patrick-shop.zip
           ls -l site.zip
           unzip -q site.zip -d _new
           ls _new | head -20
