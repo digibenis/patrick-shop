@@ -1,0 +1,110 @@
+name: Patch prices to market rates
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch prices
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+
+          NEW = {
+            'set-gipour-roze-talaee': (1680000, 2090000),
+            'set-dantel-shabboo': (1390000, 1690000),
+            'soutien-bidonfan-aram': (690000, None),
+            'set-nimtane-morvarid': (1190000, None),
+            'set-rahatee-cream': (1250000, 1490000),
+            'ropoosh-makhmal-zemestan': (2150000, None),
+            'set-rahatee-nakhi-nasim': (950000, None),
+            'set-zir-bachegooloo-kuchulu': (390000, None),
+            'set-rahatee-bachegooloo-abi': (565000, 660000),
+            'boxer-mardaneh-aseude': (590000, 690000),
+            'zirpush-rakabi-mardaneh': (450000, None),
+            'set-zirpush-boxer-mardaneh': (790000, 890000),
+            'set-zirpush-bachegane-setareh': (420000, None),
+            'mantou-sabok-behare-nastaran': (1690000, 1950000),
+            'shomiz-nakhi-behare-ghoghnoos': (890000, 1050000),
+            'pirahan-tabestane-sahel': (1150000, 1350000),
+            'daman-tabestane-niloofar': (1190000, None),
+            'boluz-baft-payize-mehregan': (1150000, 1390000),
+            'shalvar-parchei-payize-raha': (1090000, None),
+            'barani-payize-baran': (2490000, 2890000),
+            'palto-zemestane-baraf': (3690000, 4290000),
+            'pullover-yaghe-asaki-garm': (1290000, None),
+            'pirahan-nakhi-behare-aram': (1150000, 1350000),
+            'sweatshirt-behare-kooh': (1290000, None),
+            'shalvar-parchei-behare-shib': (1590000, None),
+            'tshirt-nakhi-tabestane-khonak': (690000, 790000),
+            'pirahan-katan-tabestane-mardaneh': (1150000, None),
+            'shalvarak-nakhi-tabestane-sabok': (650000, 750000),
+            'hoodie-payize-asr': (1390000, 1590000),
+            'kapshan-payize-bad': (2990000, None),
+            'shalvar-jean-mardaneh': (1690000, None),
+            'palto-zemestane-mardaneh-dey': (5200000, 5900000),
+            'pullover-yaghe-asaki-kohestan': (1590000, None),
+            'sweatshirt-zemestane-barfi': (1390000, 1590000),
+          }
+
+          dp = pathlib.Path('assets/js/data.js')
+          s = dp.read_text(encoding='utf-8')
+
+          pairs = []  # (old_toman_price, new_toman_price, old_old, new_old)
+          for slug, (np_, no_) in NEW.items():
+              i = s.find("slug: '%s'" % slug)
+              if i < 0:
+                  print('MISSING SLUG', slug)
+                  continue
+              seg = s[i:i+400]
+              m = re.search(r'price: (\d+), oldPrice: (null|\d+)', seg)
+              if not m:
+                  print('NO PRICE PATTERN', slug)
+                  continue
+              op = int(m.group(1))
+              oo = None if m.group(2) == 'null' else int(m.group(2))
+              pairs.append((op, np_, oo, no_))
+              rec = 'price: %d, oldPrice: %s' % (np_, 'null' if no_ is None else str(no_))
+              s = s[:i] + seg.replace(m.group(0), rec, 1) + s[i+400:]
+
+          s = s.replace('2500000', '4000000').replace('۲٬۵۰۰٬۰۰۰', '۴٬۰۰۰٬۰۰۰')
+          dp.write_text(s, encoding='utf-8')
+
+          FA = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
+          def variants(n):
+              out = {str(n), format(n, ',')}
+              out.add(format(n, ',').translate(FA))
+              out.add('٬'.join([str(n)[:-3], str(n)[-3:]]).translate(FA)) if n >= 1000 else None
+              return {v for v in out if v}
+
+          files = [p for p in pathlib.Path('.').rglob('*') if p.suffix in {'.html', '.js', '.json', '.xml'} and '.git' not in p.parts]
+          for oldp, newp, oldo, newo in pairs:
+              for old_v, new_v in ((oldp, newp), (oldp*10, newp*10)) + (((oldo, newo), (oldo*10, newo*10)) if oldo and newo else ()):
+                  if not old_v or not new_v:
+                      continue
+                  for f in files:
+                      t = f.read_text(encoding='utf-8')
+                      if str(old_v) in t:
+                          t = t.replace(str(old_v), str(new_v))
+                          f.write_text(t, encoding='utf-8')
+
+          print('patched products:', len(pairs))
+          print('prices now:', sorted(set(re.findall(r'price: (\d+)', dp.read_text(encoding='utf-8'))))[:5])
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "digibenis"
+          git config user.email "digibenis@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Set product prices to current market rates"
+          git push
