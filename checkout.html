@@ -3,42 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تسویه حساب | پاتریک</title>
-  <meta name="description" content="ثبت سفارش و تسویه حساب در فروشگاه اینترنتی پاتریک؛ وارد کردن اطلاعات ارسال، انتخاب روش پرداخت و بررسی فاکتور خرید.">
+  <title>ثبت سفارش | پاتریک</title>
+  <meta name="description" content="ثبت سفارش در فروشگاه اینترنتی پاتریک؛ اطلاعات ارسال را وارد کن، سفارش در مرورگر ذخیره می‌شود و خلاصه آن را با واتساپ می‌فرستی.">
+  <meta name="author" content="احمد صفاربنیس (DigiBenis)">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#c25e7a">
+  <meta name="theme-color" content="#0b0a09">
   <link rel="canonical" href="https://patrick-shop.ir/checkout.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="پاتریک">
+  <meta property="og:title" content="ثبت سفارش | پاتریک">
+  <meta property="og:description" content="ثبت سفارش در فروشگاه اینترنتی پاتریک؛ اطلاعات ارسال را وارد کن، سفارش در مرورگر ذخیره می‌شود و خلاصه آن را با واتساپ می‌فرستی.">
+  <meta property="og:url" content="https://patrick-shop.ir/checkout.html">
+  <meta property="og:image" content="https://patrick-shop.ir/assets/img/brand/hero.webp">
+  <meta property="og:image:alt" content="کالکشن پاتریک">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ثبت سفارش | پاتریک">
+  <meta name="twitter:description" content="ثبت سفارش در فروشگاه اینترنتی پاتریک؛ اطلاعات ارسال را وارد کن، سفارش در مرورگر ذخیره می‌شود و خلاصه آن را با واتساپ می‌فرستی.">
+  <meta name="twitter:image" content="https://patrick-shop.ir/assets/img/brand/hero.webp">
+
   <link rel="preload" href="assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Vazirmatn-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body class="checkout-page">
-
+  <script>document.documentElement.classList.add('js');</script></head>
+<body data-root="" data-page="checkout">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
-  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
-  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
-  <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
-  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.42.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41"/></symbol>
-  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l1.9 5.8 5.8 1.9-5.8 1.9L12 17.4l-1.9-5.8-5.8-1.9 5.8-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35 6.19 20.4 7.3 13.93 2.6 9.35l6.5-.95z"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 8.7 8.7 21.3a1 1 0 0 1-1.4 0l-4.6-4.6a1 1 0 0 1 0-1.4L15.3 2.7a1 1 0 0 1 1.4 0l4.6 4.6a1 1 0 0 1 0 1.4z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2M4.5 13.5l2 2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l1.9 5.8 5.8 1.9-5.8 1.9L12 17.4l-1.9-5.8-5.8-1.9 5.8-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.42.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5h4zm0 0s1.5-5 4-5a2.5 2.5 0 0 1 0 5h-4z"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+<symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-return" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></symbol>
+<symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 12c-2-3-7-2-7 1.5S9 17 12 12zm0 0c3-2 2-7-1.5-7S7 9 12 12zm0 0c3 2 7 1 7-2.5S15 7 12 12zm0 0c-2 3-1 7 2.5 7S17 15 12 12z"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
 </svg>
+
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
 
 <div class="topbar">
   <div class="container topbar-inner">
-    <p class="topbar-promo">
-      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-truck"/></svg>
-      <span>ارسال رایگان برای خرید بالای ۴٬۰۰۰٬۰۰۰ تومان</span>
-      <span class="topbar-sep" aria-hidden="true">•</span>
-      <span class="topbar-off">کد تخفیف ۱۰٪ اولین خرید: <bdi>PATRICK10</bdi></span>
-    </p>
+    <p class="topbar-promo"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-truck"/></svg><span>ارسال رایگان برای خرید بالای ۴٬۰۰۰٬۰۰۰ تومان</span><span class="topbar-sep" aria-hidden="true">•</span><span>کد تخفیف ۱۰٪ اولین خرید: <b>PATRICK10</b></span></p>
     <div class="topbar-contact">
       <a href="tel:+989105929795" dir="ltr">۰۹۱۰۵۹۲۹۷۹۵</a>
       <span class="topbar-sep" aria-hidden="true">|</span>
@@ -47,39 +78,45 @@
   </div>
 </div>
 
-<header class="site-header">
+<header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a href="index.html" class="logo" aria-label="پاتریک — صفحه اصلی">
-      <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 9c3.6 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.4-6.6 6-11z" fill="currentColor" opacity=".9"/></svg>
-      </span>
-      <span class="logo-text">
-        <span class="logo-name">پاتریک</span>
-        <span class="logo-tag">لباس زیر و پوشاک فصلی خانواده</span>
-      </span>
-    </a>
-    <div class="header-actions" style="margin-inline-start:auto">
-      <a href="index.html#shop" class="btn btn-ghost" style="padding:9px 18px;font-size:13.5px">
-        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-back"/></svg> بازگشت به فروشگاه
-      </a>
+    <a href="#home" class="logo" aria-label="پاتریک — صفحه اصلی">
+  <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 9c3.6 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.4-6.6 6-11z" fill="currentColor" opacity=".9"/></svg></span>
+  <span class="logo-text"><span class="logo-name">پاتریک</span><span class="logo-tag">لباس زیر و پوشاک فصلی خانواده</span></span>
+</a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+  <ul>
+    <li><a href="#home" class="nav-link">خانه</a></li>
+    <li><a href="#shop" class="nav-link">فروشگاه</a></li>
+    <li class="has-drop">
+      <button type="button" class="nav-link nav-drop-btn" aria-expanded="false" aria-controls="catDrop">دسته‌بندی‌ها <svg class="icon icon-xs" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+      <div class="drop-menu drop-mega" id="catDrop">
+<div class="drop-col"><h4>لباس زیر</h4><a href="categories/lebas-zir-zananeh/"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flower"/></svg>لباس زیر زنانه</a><a href="categories/lebas-zir-mardaneh/"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flower"/></svg>لباس زیر مردانه</a><a href="categories/lebas-zir-bachegane/"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flower"/></svg>لباس زیر بچه‌گانه</a></div>
+<div class="drop-col"><h4>لباس فصلی زنانه</h4><a href="categories/lebas-behare-zananeh/"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flower"/></svg>لباس بهاره زنانه</a><a href="categories/lebas-tabestane-zananeh/"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flower"/></svg>لباس تابستانه زنانه</a><a href="categories/lebas-payize-zananeh/"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flower"/></svg>لباس پاییزه زنانه</a><a href="categories/lebas-zemestane-zananeh/"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flower"/></svg>لباس زمستانه زنانه</a></div>
+<div class="drop-col"><h4>لباس فصلی مردانه</h4><a href="categories/lebas-behare-mardaneh/"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flower"/></svg>لباس بهاره مردانه</a><a href="categories/lebas-tabestane-mardaneh/"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flower"/></svg>لباس تابستانه مردانه</a><a href="categories/lebas-payize-mardaneh/"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flower"/></svg>لباس پاییزه مردانه</a><a href="categories/lebas-zemestane-mardaneh/"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-flower"/></svg>لباس زمستانه مردانه</a></div>
+      </div>
+    </li>
+    <li><a href="#outfit" class="nav-link">ست‌چین</a></li>
+    <li><a href="#assistant" class="nav-link">دستیار خرید</a></li>
+    <li><a href="#sale" class="nav-link nav-sale">پیشنهاد ویژه</a></li>
+    <li><a href="#about" class="nav-link">درباره پاتریک</a></li>
+  </ul>
+</nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="headerSearchBtn" aria-label="جست‌وجوی محصولات" title="جست‌وجو"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <button type="button" class="icon-btn" id="wishOpenBtn" aria-label="علاقه‌مندی‌ها" title="علاقه‌مندی‌ها"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="badge" id="wishBadge" hidden>۰</span></button>
+      <button type="button" class="icon-btn cart-btn" id="cartOpenBtn" aria-label="سبد خرید" title="سبد خرید"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span class="badge" id="cartBadge" hidden>۰</span></button>
+      <button type="button" class="icon-btn menu-btn" id="menuOpenBtn" aria-label="منوی موبایل" aria-controls="mobileMenu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
 
-<main class="checkout-wrap">
+<main id="main" class="checkout-main">
   <div class="container">
     <div class="checkout-top">
-      <div>
-        <h1>تسویه حساب</h1>
-        <p>فقط یک قدم تا تحویل سفارشت مانده؛ اطلاعات ارسال را کامل کن.</p>
-      </div>
-      <ol class="checkout-steps" aria-label="مراحل خرید" style="display:flex;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted);flex-wrap:wrap">
-        <li style="color:var(--rose-d)">۱. سبد خرید</li>
-        <li aria-hidden="true">←</li>
-        <li style="color:var(--rose-d)">۲. اطلاعات و پرداخت</li>
-        <li aria-hidden="true">←</li>
-        <li>۳. تأیید سفارش</li>
-      </ol>
+      <nav class="breadcrumb" aria-label="مسیر صفحه"><a href="index.html">خانه</a><span aria-hidden="true">•</span><a href="index.html#shop">فروشگاه</a><span aria-hidden="true">•</span><span aria-current="page">ثبت سفارش</span></nav>
+      <h1>ثبت سفارش</h1>
+      <p>اطلاعات گیرنده را وارد کن؛ سفارش فقط در همین مرورگر ذخیره می‌شود و خلاصه‌اش را با یک کلیک در واتساپ برای پاتریک می‌فرستی تا پرداخت و ارسال را هماهنگ کنیم.</p>
     </div>
 
     <div class="checkout-grid" id="checkoutGrid">
@@ -87,99 +124,34 @@
         <section class="card">
           <h2 class="card-title"><span class="step">۱</span> اطلاعات گیرنده</h2>
           <div class="form-grid">
-            <div class="field">
-              <label for="firstName">نام <span aria-hidden="true">*</span></label>
-              <input type="text" id="firstName" name="firstName" autocomplete="given-name" placeholder="مثلاً سارا" required>
-              <p class="field-error" id="err-firstName"></p>
-            </div>
-            <div class="field">
-              <label for="lastName">نام خانوادگی <span aria-hidden="true">*</span></label>
-              <input type="text" id="lastName" name="lastName" autocomplete="family-name" placeholder="مثلاً محمدی" required>
-              <p class="field-error" id="err-lastName"></p>
-            </div>
-            <div class="field">
-              <label for="mobile">شماره موبایل <span aria-hidden="true">*</span></label>
-              <input type="tel" id="mobile" name="mobile" inputmode="numeric" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" required>
-              <p class="field-error" id="err-mobile"></p>
-            </div>
-            <div class="field">
-              <label for="phone2">تلفن ثابت <small>(اختیاری)</small></label>
-              <input type="tel" id="phone2" name="phone2" inputmode="numeric" placeholder="۰۲۱۸۸۷۷۶۶۵۵" dir="ltr">
-              <p class="field-error" id="err-phone2"></p>
-            </div>
-            <div class="field">
-              <label for="province">استان <span aria-hidden="true">*</span></label>
-              <select id="province" name="province" required>
-                <option value="">انتخاب کن</option>
-                <option>تهران</option><option>البرز</option><option>اصفهان</option><option>فارس</option><option>خراسان رضوی</option>
-                <option>آذربایجان شرقی</option><option>آذربایجان غربی</option><option>خوزستان</option><option>گیلان</option><option>مازندران</option>
-                <option>کرمان</option><option>قم</option><option>یزد</option><option>کرمانشاه</option><option>هرمزگان</option>
-                <option>سیستان و بلوچستان</option><option>اردبیل</option><option>همدان</option><option>لرستان</option><option>گلستان</option>
-                <option>قزوین</option><option>مرکزی</option><option>بوشهر</option><option>زنجان</option><option>کردستان</option>
-                <option>چهارمحال و بختیاری</option><option>خراسان شمالی</option><option>خراسان جنوبی</option><option>ایلام</option><option>سمنان</option>
-              </select>
-              <p class="field-error" id="err-province"></p>
-            </div>
-            <div class="field">
-              <label for="city">شهر <span aria-hidden="true">*</span></label>
-              <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="مثلاً تهران" required>
-              <p class="field-error" id="err-city"></p>
-            </div>
-            <div class="field field-full">
-              <label for="address">نشانی کامل پستی <span aria-hidden="true">*</span></label>
-              <textarea id="address" name="address" autocomplete="street-address" placeholder="خیابان، کوچه، پلاک، واحد و کد پستی" required></textarea>
-              <p class="field-error" id="err-address"></p>
-            </div>
-            <div class="field">
-              <label for="postalCode">کد پستی <small>(۱۰ رقم، اختیاری)</small></label>
-              <input type="text" id="postalCode" name="postalCode" inputmode="numeric" maxlength="10" placeholder="۱۲۳۴۵۶۷۸۹۰" dir="ltr">
-              <p class="field-error" id="err-postalCode"></p>
-            </div>
-            <div class="field">
-              <label for="note">یادداشت سفارش <small>(اختیاری)</small></label>
-              <input type="text" id="note" name="note" placeholder="مثلاً بسته‌بندی هدیه باشد">
-            </div>
+            <div class="field"><label for="firstName">نام <span aria-hidden="true">*</span></label><input type="text" id="firstName" name="firstName" autocomplete="given-name" placeholder="مثلاً سارا" required><p class="field-error" id="err-firstName"></p></div>
+            <div class="field"><label for="lastName">نام خانوادگی <span aria-hidden="true">*</span></label><input type="text" id="lastName" name="lastName" autocomplete="family-name" placeholder="مثلاً محمدی" required><p class="field-error" id="err-lastName"></p></div>
+            <div class="field"><label for="mobile">شماره موبایل <span aria-hidden="true">*</span></label><input type="tel" id="mobile" name="mobile" inputmode="numeric" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" required><p class="field-error" id="err-mobile"></p></div>
+            <div class="field"><label for="province">استان <span aria-hidden="true">*</span></label><select id="province" name="province" required><option value="">انتخاب کن</option><option>تهران</option><option>البرز</option><option>اصفهان</option><option>فارس</option><option>خراسان رضوی</option><option>آذربایجان شرقی</option><option>آذربایجان غربی</option><option>خوزستان</option><option>گیلان</option><option>مازندران</option><option>کرمان</option><option>قم</option><option>یزد</option><option>کرمانشاه</option><option>هرمزگان</option><option>سیستان و بلوچستان</option><option>اردبیل</option><option>همدان</option><option>لرستان</option><option>گلستان</option><option>قزوین</option><option>مرکزی</option><option>بوشهر</option><option>زنجان</option><option>کردستان</option><option>چهارمحال و بختیاری</option><option>خراسان شمالی</option><option>خراسان جنوبی</option><option>ایلام</option><option>سمنان</option></select><p class="field-error" id="err-province"></p></div>
+            <div class="field"><label for="city">شهر <span aria-hidden="true">*</span></label><input type="text" id="city" name="city" autocomplete="address-level2" placeholder="مثلاً تهران" required><p class="field-error" id="err-city"></p></div>
+            <div class="field"><label for="postalCode">کد پستی <small>(۱۰ رقم، اختیاری)</small></label><input type="text" id="postalCode" name="postalCode" inputmode="numeric" maxlength="10" placeholder="۱۲۳۴۵۶۷۸۹۰" dir="ltr"><p class="field-error" id="err-postalCode"></p></div>
+            <div class="field field-full"><label for="address">نشانی کامل پستی <span aria-hidden="true">*</span></label><textarea id="address" name="address" autocomplete="street-address" placeholder="خیابان، کوچه، پلاک، واحد و کد پستی" required></textarea><p class="field-error" id="err-address"></p></div>
+            <div class="field field-full"><label for="note">یادداشت سفارش <small>(اختیاری)</small></label><input type="text" id="note" name="note" placeholder="مثلاً بسته‌بندی هدیه باشد"></div>
           </div>
         </section>
 
         <section class="card">
           <h2 class="card-title"><span class="step">۲</span> روش ارسال</h2>
           <div class="radio-cards" role="radiogroup" aria-label="روش ارسال">
-            <label class="radio-card">
-              <input type="radio" name="shipping" value="post" checked>
-              <span class="rc-dot" aria-hidden="true"></span>
-              <span><strong>پست پیشتاز</strong><small>۲ تا ۴ روز کاری — <bdi id="postCostLabel"></bdi></small></span>
-            </label>
-            <label class="radio-card">
-              <input type="radio" name="shipping" value="courier">
-              <span class="rc-dot" aria-hidden="true"></span>
-              <span><strong>پیک ویژه تهران</strong><small>تحویل همان روز — ۹۵٬۰۰۰ تومان</small></span>
-            </label>
+            <label class="radio-card"><input type="radio" name="shipping" value="post" checked><span class="rc-dot" aria-hidden="true"></span><span><strong>پست پیشتاز</strong><small>۲ تا ۴ روز کاری — <bdi id="postCostLabel"></bdi> (بالای ۴٬۰۰۰٬۰۰۰ تومان رایگان)</small></span></label>
+            <label class="radio-card"><input type="radio" name="shipping" value="courier"><span class="rc-dot" aria-hidden="true"></span><span><strong>پیک ویژه تهران</strong><small>تحویل همان روز — ۹۵٬۰۰۰ تومان</small></span></label>
           </div>
-          <p class="field-error" id="err-shipping"></p>
         </section>
 
         <section class="card">
-          <h2 class="card-title"><span class="step">۳</span> کد تخفیف و روش پرداخت</h2>
+          <h2 class="card-title"><span class="step">۳</span> کد تخفیف و پرداخت</h2>
           <div class="coupon-row">
             <label class="sr-only" for="couponCode">کد تخفیف</label>
-            <input type="text" id="couponCode" placeholder="کد تخفیف را وارد کن (مثلاً PATRICK10)" autocomplete="off">
+            <input type="text" id="couponCode" placeholder="کد تخفیف را وارد کن (مثلاً PATRICK10)" autocomplete="off" dir="ltr">
             <button type="button" class="btn btn-ghost" id="applyCoupon">اعمال کد</button>
           </div>
           <p class="coupon-msg" id="couponMsg" role="status"></p>
-          <div class="radio-cards" role="radiogroup" aria-label="روش پرداخت" style="margin-top:16px">
-            <label class="radio-card">
-              <input type="radio" name="payment" value="online" checked>
-              <span class="rc-dot" aria-hidden="true"></span>
-              <span><strong>پرداخت اینترنتی</strong><small>انتقال امن به درگاه بانکی</small></span>
-            </label>
-            <label class="radio-card">
-              <input type="radio" name="payment" value="card">
-              <span class="rc-dot" aria-hidden="true"></span>
-              <span><strong>کارت به کارت</strong><small>شماره کارت پس از ثبت سفارش پیامک می‌شود</small></span>
-            </label>
-          </div>
-          <p class="field-error" id="err-payment"></p>
+          <p class="pay-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>پرداخت آنلاین در این نسخه فعال نیست. پس از ثبت سفارش، خلاصه آن را در واتساپ برای پاتریک می‌فرستی و همکاران ما برای هماهنگی پرداخت (کارت به کارت یا هماهنگی تلفنی) و ارسال با تو تماس می‌گیرند.</span></p>
         </section>
       </form>
 
@@ -187,56 +159,139 @@
         <h2 class="card-title" id="summaryTitle"><span class="step"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-bag"/></svg></span> خلاصه سفارش</h2>
         <div id="summaryItems" class="summary-items"></div>
         <div class="summary-totals" id="summaryTotals"></div>
-        <button type="submit" form="checkoutForm" class="btn btn-primary checkout-submit" id="submitOrder">
-          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-lock"/></svg> ثبت سفارش
-        </button>
-        <p class="secure-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> پرداخت امن • ضمانت ۷ روز بازگشت کالا</p>
-        <p style="font-size:12px;color:var(--muted);margin-top:8px;text-align:center">این صفحه یک نمونه نمایشی است و پرداخت واقعی انجام نمی‌شود.</p>
+        <button type="submit" form="checkoutForm" class="btn btn-gold btn-block" id="submitOrder"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg> ثبت سفارش</button>
+        <p class="secure-note"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg> اطلاعات فقط در همین مرورگر ذخیره می‌شود • بدون پرداخت آنلاین</p>
       </aside>
     </div>
 
     <div id="checkoutEmpty" hidden>
       <div class="card checkout-empty" style="max-width:560px;margin-inline:auto">
-        <span class="empty-icon" style="display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--blush-2);color:var(--rose-d)">
-          <svg class="icon" aria-hidden="true" style="width:34px;height:34px"><use href="#i-bag"/></svg>
-        </span>
-        <h2>سبد خرید شما خالی است</h2>
+        <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
+        <h2>سبد خرید تو خالی است</h2>
         <p>برای ثبت سفارش، اول چند محصول را از فروشگاه پاتریک انتخاب کن.</p>
-        <a class="btn btn-primary" href="index.html#shop">رفتن به فروشگاه <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
+        <a class="btn btn-gold" href="index.html#shop">رفتن به فروشگاه <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
       </div>
     </div>
 
     <section id="orderSuccess" hidden>
-      <div class="card" style="max-width:720px;margin-inline:auto">
-        <div class="order-success">
-          <span class="success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-          <h2>سفارش تو با موفقیت ثبت شد!</h2>
-          <p id="successText">ممنون از خریدت. جزئیات سفارش به شماره موبایل تو پیامک می‌شود و همکاران پاتریک برای تأیید نهایی با تو تماس می‌گیرند.</p>
-          <span class="order-code">کد پیگیری سفارش: <bdi id="orderCode">PT-000000</bdi></span>
-          <div class="order-meta" id="orderMeta"></div>
-          <p style="font-size:12.5px;color:var(--muted);max-width:520px">این یک سفارش نمونه (دمو) است و مبلغی از حساب شما کسر نشده است. برای ثبت سفارش واقعی با شماره ۰۹۱۰۵۹۲۹۷۹۵ تماس بگیرید یا در واتساپ پیام دهید.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px">
-            <a class="btn btn-primary" href="index.html">بازگشت به فروشگاه</a>
-            <a class="btn btn-whatsapp" id="successWa" href="https://wa.me/989105929795" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> پیگیری در واتساپ</a>
-          </div>
+      <div class="card success-card">
+        <span class="success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <h2>سفارشت ثبت شد!</h2>
+        <p id="successText"></p>
+        <span class="order-code">کد پیگیری سفارش: <bdi id="orderCode">PT-000000</bdi></span>
+        <div class="order-meta" id="orderMeta"></div>
+        <div class="success-actions">
+          <a class="btn btn-whatsapp" id="successWa" href="https://wa.me/989105929795" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> ارسال خلاصه سفارش در واتساپ</a>
+          <button type="button" class="btn btn-ghost" id="copyOrder"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg> کپی خلاصه سفارش</button>
+          <a class="btn btn-ghost" href="index.html#shop">بازگشت به فروشگاه</a>
         </div>
+        <p class="secure-note">سفارش در حافظه همین مرورگر ذخیره شد. پرداخت آنلاین فعال نیست؛ همکاران پاتریک پس از دریافت خلاصه در واتساپ با تو هماهنگ می‌کنند.</p>
       </div>
     </section>
   </div>
 </main>
 
-<footer class="site-footer" style="margin-top:0">
-  <div class="footer-bottom" style="padding-block:20px">
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="logo" aria-label="پاتریک — صفحه اصلی">
+  <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 9c3.6 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.4-6.6 6-11z" fill="currentColor" opacity=".9"/></svg></span>
+  <span class="logo-text"><span class="logo-name">پاتریک</span><span class="logo-tag">لباس زیر و پوشاک فصلی خانواده</span></span>
+</a>
+      <p>پاتریک؛ فروشگاه اینترنتی لباس زیر زنانه، مردانه و بچه‌گانه و لباس بهاره، تابستانه، پاییزه و زمستانه زنانه و مردانه. «لطافت را بپوش، آرامش را حس کن.»</p>
+      <div class="footer-social">
+        <a href="https://wa.me/989105929795" target="_blank" rel="noopener" aria-label="واتساپ پاتریک"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="اینستاگرام پاتریک"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <a href="https://t.me/" target="_blank" rel="noopener" aria-label="تلگرام پاتریک"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></a>
+        <a href="mailto:Digibenis@gmail.com" aria-label="ایمیل پاتریک"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+    <nav class="footer-col" aria-label="دسترسی سریع">
+      <h3>دسترسی سریع</h3>
+      <ul><li><a href="#home">خانه</a></li><li><a href="#shop">فروشگاه</a></li><li><a href="#sale">پیشنهاد ویژه</a></li><li><a href="#bestsellers">پرفروش‌ها</a></li><li><a href="#outfit">ست‌چین پاتریک</a></li><li><a href="#assistant">دستیار خرید</a></li><li><a href="#about">درباره پاتریک</a></li><li><a href="#faq">سوالات متداول</a></li></ul>
+    </nav>
+    <nav class="footer-col footer-cats" aria-label="دسته‌بندی محصولات">
+      <h3>دسته‌بندی‌ها</h3>
+      <ul><li><a href="categories/lebas-zir-zananeh/">لباس زیر زنانه</a></li><li><a href="categories/lebas-zir-mardaneh/">لباس زیر مردانه</a></li><li><a href="categories/lebas-zir-bachegane/">لباس زیر بچه‌گانه</a></li><li><a href="categories/lebas-behare-zananeh/">لباس بهاره زنانه</a></li><li><a href="categories/lebas-behare-mardaneh/">لباس بهاره مردانه</a></li><li><a href="categories/lebas-tabestane-zananeh/">لباس تابستانه زنانه</a></li><li><a href="categories/lebas-tabestane-mardaneh/">لباس تابستانه مردانه</a></li><li><a href="categories/lebas-payize-zananeh/">لباس پاییزه زنانه</a></li><li><a href="categories/lebas-payize-mardaneh/">لباس پاییزه مردانه</a></li><li><a href="categories/lebas-zemestane-zananeh/">لباس زمستانه زنانه</a></li><li><a href="categories/lebas-zemestane-mardaneh/">لباس زمستانه مردانه</a></li></ul>
+    </nav>
+    <div class="footer-col">
+      <h3>ارتباط با پاتریک</h3>
+      <ul>
+        <li><a href="tel:+989105929795" dir="ltr">۰۹۱۰۵۹۲۹۷۹۵</a></li>
+        <li><a href="tel:+989192477435" dir="ltr">۰۹۱۹۲۴۷۷۴۳۵</a></li>
+        <li><a href="mailto:Digibenis@gmail.com" dir="ltr">Digibenis@gmail.com</a></li>
+        <li><span style="font-size:12.5px;color:var(--muted)">شنبه تا پنجشنبه، ۹ صبح تا ۹ شب</span></li>
+      </ul>
+      <a class="btn btn-whatsapp btn-sm" style="margin-top:14px" href="https://wa.me/989105929795?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A7%D8%B2%20%D8%B3%D8%A7%DB%8C%D8%AA%20%D9%BE%D8%A7%D8%AA%D8%B1%DB%8C%DA%A9%20%D8%B3%D9%88%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B4%D8%AA%D9%85." target="_blank" rel="noopener"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-whatsapp"/></svg> گفت‌وگو در واتساپ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
     <div class="container footer-bottom-inner">
       <p>© ۱۴۰۵ پاتریک. تمام حقوق محفوظ است.</p>
-      <p>طراحی و توسعه: احمد صفاربنیس (DigiBenis) • <a href="tel:+989105929795" dir="ltr" style="color:#e3d3d5">۰۹۱۰۵۹۲۹۷۹۵</a> • <a href="mailto:Digibenis@gmail.com" dir="ltr" style="color:#e3d3d5">Digibenis@gmail.com</a></p>
+      <p>طراحی و توسعه: احمد صفاربنیس (DigiBenis) • <a href="tel:+989105929795" dir="ltr">۰۹۱۰۵۹۲۹۷۹۵</a> • <a href="mailto:Digibenis@gmail.com" dir="ltr">Digibenis@gmail.com</a></p>
     </div>
   </div>
 </footer>
 
+<div class="overlay" id="overlay"></div>
+
+<!-- منوی موبایل -->
+<aside class="drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="منوی موبایل" aria-hidden="true">
+  <div class="drawer-head"><a href="#home" class="logo" aria-label="پاتریک — صفحه اصلی">
+  <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 9c3.6 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.4-6.6 6-11z" fill="currentColor" opacity=".9"/></svg></span>
+  <span class="logo-text"><span class="logo-name">پاتریک</span></span>
+</a><button type="button" class="icon-btn" data-close aria-label="بستن منو"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="drawer-body">
+    <nav aria-label="پیوندهای موبایل" style="display:grid;gap:2px"><a class="nav-link" href="#home">خانه</a><a class="nav-link" href="#shop">فروشگاه</a><a class="nav-link" href="#outfit">ست‌چین پاتریک</a><a class="nav-link" href="#assistant">دستیار خرید</a><a class="nav-link" href="#sale">پیشنهاد ویژه</a><a class="nav-link" href="#bestsellers">پرفروش‌ها</a><a class="nav-link" href="#about">درباره پاتریک</a><a class="nav-link" href="#faq">سوالات متداول</a><a class="nav-link" href="#contact">تماس با ما</a></nav>
+    <h4 style="font-size:12px;color:var(--gold);font-weight:700;margin-top:6px">دسته‌بندی‌ها</h4>
+    <div class="mobile-cats"><a href="categories/lebas-zir-zananeh/">لباس زیر زنانه</a><a href="categories/lebas-zir-mardaneh/">لباس زیر مردانه</a><a href="categories/lebas-zir-bachegane/">لباس زیر بچه‌گانه</a><a href="categories/lebas-behare-zananeh/">لباس بهاره زنانه</a><a href="categories/lebas-behare-mardaneh/">لباس بهاره مردانه</a><a href="categories/lebas-tabestane-zananeh/">لباس تابستانه زنانه</a><a href="categories/lebas-tabestane-mardaneh/">لباس تابستانه مردانه</a><a href="categories/lebas-payize-zananeh/">لباس پاییزه زنانه</a><a href="categories/lebas-payize-mardaneh/">لباس پاییزه مردانه</a><a href="categories/lebas-zemestane-zananeh/">لباس زمستانه زنانه</a><a href="categories/lebas-zemestane-mardaneh/">لباس زمستانه مردانه</a></div>
+    <a class="btn btn-gold btn-block" href="#assistant"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkle"/></svg> دستیار خرید پاتریک</a>
+    <p class="drawer-note">پشتیبانی: <a href="tel:+989105929795" dir="ltr" class="mini-link">۰۹۱۰۵۹۲۹۷۹۵</a></p>
+  </div>
+</aside>
+
+<!-- جست‌وجوی سراسری -->
+<div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel search-panel">
+    <h2 id="searchModalTitle" class="sr-only">جست‌وجوی محصولات</h2>
+    <div class="search-box-big"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="globalSearchInput" placeholder="نام محصول، دسته یا رنگ را بنویس..." autocomplete="off" aria-label="جست‌وجوی محصولات"><button type="button" class="icon-btn" data-close aria-label="بستن جست‌وجو"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <p class="search-hint" id="searchHint">مثلاً: سوتین، مانتو، هودی، پالتو یا «گیپور»</p>
+    <div class="search-results" id="searchResults"></div>
+    <a class="search-all" id="searchAllLink" href="#shop" hidden>دیدن همه نتایج در فروشگاه</a>
+  </div>
+</div>
+
+<!-- سبد خرید -->
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="drawer-head"><h3 id="cartTitle">سبد خرید <span id="cartCountLabel"></span></h3><button type="button" class="icon-btn" data-close aria-label="بستن سبد خرید"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="ship-meter" id="shipMeter"></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- علاقه‌مندی‌ها -->
+<aside class="drawer" id="wishDrawer" role="dialog" aria-modal="true" aria-labelledby="wishTitle" aria-hidden="true">
+  <div class="drawer-head"><h3 id="wishTitle">علاقه‌مندی‌ها</h3><button type="button" class="icon-btn" data-close aria-label="بستن علاقه‌مندی‌ها"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="drawer-body" id="wishItems"></div>
+  <div class="drawer-foot" id="wishFoot"></div>
+</aside>
+
+<!-- راهنمای سایز -->
+<div class="modal" id="sizeModal" role="dialog" aria-modal="true" aria-labelledby="sizeModalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <div class="modal-head"><h2 id="sizeModalTitle">راهنمای سایز</h2><button type="button" class="icon-btn" data-close aria-label="بستن راهنمای سایز"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="guide-tabs" id="sizeModalTabs"></div>
+    <div id="sizeModalBody"></div>
+  </div>
+</div>
+
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
+
 <script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
 <script src="assets/js/checkout.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /checkout.html
+Disallow: /_new/
 
 Sitemap: https://patrick-shop.ir/sitemap.xml
